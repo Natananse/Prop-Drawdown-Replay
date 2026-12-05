@@ -1,0 +1,38 @@
+import { useEffect, useState } from "react";
+import { LockKeyhole, Monitor, Moon, Sun, TrendingUp } from "lucide-react";
+import { Button } from "./components/button";
+
+type Theme = "system" | "dark" | "light";
+function readTheme(): Theme {
+  try {
+    const saved = localStorage.getItem("prop-replay-theme");
+    if (saved === "dark" || saved === "light") return saved;
+  } catch { /* System preference works when browser storage is disabled. */ }
+  return "system";
+}
+
+export function Header() {
+  const [theme, setTheme] = useState<Theme>(readTheme);
+  useEffect(() => {
+    const preference = matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => document.documentElement.classList.toggle("dark", theme === "dark" || (theme === "system" && preference.matches));
+    apply();
+    preference.addEventListener("change", apply);
+    try { localStorage.setItem("prop-replay-theme", theme); } catch { /* The preference lasts for this visit. */ }
+    return () => preference.removeEventListener("change", apply);
+  }, [theme]);
+  const next = theme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark") : theme === "dark" ? "light" : "system";
+  const label = `Theme: ${theme}. Switch to ${next}.`;
+  const Icon = theme === "system" ? Monitor : theme === "light" ? Sun : Moon;
+  return (
+    <header className="app-header">
+      <div className="page-width header-inner">
+        <div className="brand"><span className="brand-mark"><TrendingUp aria-hidden="true" size={23} strokeWidth={2.6}/></span>Prop Replay</div>
+        <div className="header-actions">
+          <span className="privacy"><LockKeyhole size={15} aria-hidden="true" />Your data stays on this device.</span>
+          <Button variant="ghost" size="icon" className="theme-toggle" onClick={() => setTheme(next)} aria-label={label} title={label}><Icon size={18}/></Button>
+        </div>
+      </div>
+    </header>
+  );
+}
