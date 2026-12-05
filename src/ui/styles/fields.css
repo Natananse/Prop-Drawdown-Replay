@@ -1,0 +1,125 @@
+@import "./form-controls.css";
+.import-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.import-button {
+  background: var(--teal);
+  color: var(--on-teal);
+  font-size: 0.82rem;
+  border-radius: 7px;
+  padding-inline: 14px;
+  gap: 7px;
+}
+.import-button:hover {
+  background: color-mix(in srgb, var(--teal) 87%, var(--ink));
+}
+.example-button {
+  color: var(--teal);
+  padding-inline: 6px;
+  font-size: 0.78rem;
+  gap: 6px;
+}
+.paste-field {
+  margin-top: 15px;
+}
+.paste-field label {
+  margin-bottom: 3px;
+}
+.paste-field .helper {
+  margin: 0 0 8px;
+}
+.field [data-slot="textarea"] {
+  field-sizing: fixed;
+  padding: 9px 12px;
+  height: 90px;
+  min-height: 74px;
+  max-height: 360px;
+  resize: vertical;
+  background: var(--wash);
+  font: 0.765rem/1.65 var(--mono);
+  tab-size: 2;
+}
+.data-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: var(--teal);
+}
+.data-status svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+.field-error {
+  color: var(--error);
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+.mapping-fields {
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 14px;
+  padding: 10px 12px 12px;
+}
+.mapping-fields legend {
+  padding-inline: 3px;
+}
+@media (max-width: 450px) {
+  .import-actions {
+    column-gap: 4px;
+  }
+  .import-button,
+  .example-button {
+    font-size: 0.74rem;
+  }
+  .import-button {
+    padding-inline: 10px;
+  }
+  .example-button {
+    padding-inline: 4px;
+  }
+  .money-fields {
+    gap: 10px;
+  }
+  .field [data-slot="input"],
+  .field [data-slot="native-select"],
+  .field [data-slot="textarea"] {
+    font-size: 16px;
+  }
+  .field [data-slot="textarea"] {
+    line-height: 1.45;
+  }
+}
+button.advanced-button {
+  min-height: 44px;
+}
+.view-result {
+  display: none;
+}
+@media (max-width: 740px) {
+  .data-status:has(.view-result) {
+    min-height: 44px;
+    align-items: center;
+  }
+  .view-result {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: 5px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

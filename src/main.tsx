@@ -4,5 +4,7 @@ import { ReplayScreen } from "./ui/ReplayScreen";
 import "./ui/styles/base.css";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode><ReplayScreen /></StrictMode>
+  <StrictMode>
+    <ReplayScreen />
+  </StrictMode>,
 );

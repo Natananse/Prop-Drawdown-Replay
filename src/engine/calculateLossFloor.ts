@@ -4,6 +4,10 @@ function tradingDay(timestamp: number, rolloverMinutes: number): number {
   return Math.floor((timestamp - rolloverMinutes * 60_000) / 86_400_000);
 }
 
+export function calculateStartingLossFloor(rules: ReplayRules): number {
+  return rules.startingBalanceCents - rules.allowedLossCents;
+}
+
 export function calculateLossFloor(
   currentFloorCents: number,
   current: BalancePoint,

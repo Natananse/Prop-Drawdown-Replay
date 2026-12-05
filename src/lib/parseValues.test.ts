@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseMoney } from "./parseMoney";
 import { parseTimestamp } from "./parseTimestamp";
 import { parseRuleInputs } from "./parseRuleInputs";
-import { formatDateTime, formatMoney } from "./formatReplay";
+import { formatDateTime, formatMoney, formatTime } from "./formatReplay";
 
 describe("dollar amounts in cents", () => {
   it.each<[string, number]>([
@@ -80,11 +80,21 @@ describe("rule input", () => {
     ).toMatchObject({ kind: "ready", rules: { dayEndMinutes: 0 } }));
 });
 
-it("formats the same clock and dollars used by the engine", () => {
-  expect(formatDateTime(Date.UTC(2026, 2, 14, 15, 42))).toBe("14 Mar at 15:42");
-  expect(formatDateTime(Date.UTC(2026, 2, 14, 15, 42, 1, 250))).toBe(
-    "14 Mar at 15:42:01.250",
-  );
+it.each<[number, number, string]>([
+  [0, 0, "15:42"],
+  [1, 0, "15:42:01"],
+  [0, 5, "15:42:00.005"],
+  [1, 250, "15:42:01.250"],
+])(
+  "shows the recorded precision for %i seconds and %i milliseconds",
+  (seconds, milliseconds, clock) => {
+    const time = Date.UTC(2026, 2, 14, 15, 42, seconds, milliseconds);
+    expect(formatTime(time)).toBe(clock);
+    expect(formatDateTime(time)).toBe(`14 Mar at ${clock}`);
+  },
+);
+
+it("shows cents when they contribute to the balance", () => {
   expect(formatMoney(940000)).toBe("$9,400");
   expect(formatMoney(940001)).toBe("$9,400.01");
 });

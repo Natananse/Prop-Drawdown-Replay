@@ -4,15 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Replay your recorded balances to see when your account reached its loss limit. Your data stays on your device." />
+    <meta
+      name="description"
+      content="Replay your recorded balances to see when your account reached its loss limit. Your data stays on your device."
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Drawdown replay · Prop Replay</title>
     <script>
       try {
         const preference = localStorage.getItem("prop-replay-theme");
-        document.documentElement.classList.toggle("dark", preference === "dark" || (preference !== "light" && matchMedia("(prefers-color-scheme: dark)").matches));
+        document.documentElement.classList.toggle(
+          "dark",
+          preference === "dark" ||
+            (preference !== "light" &&
+              matchMedia("(prefers-color-scheme: dark)").matches),
+        );
       } catch {
-        document.documentElement.classList.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle(
+          "dark",
+          matchMedia("(prefers-color-scheme: dark)").matches,
+        );
       }
     </script>
   </head>

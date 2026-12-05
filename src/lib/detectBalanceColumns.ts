@@ -36,16 +36,20 @@ export function detectBalanceColumns(rows: CsvRow[]) {
   const indices = columns.map((_, index) => index);
 
   const namedDates = indices.filter((index) =>
-    /^(dateandtime|datetime|timestamp|date|tradedate|tradedatetime|recordedat|executiontime)$/.test(
+    /^(dateandtime|datetime|timestamp|date|tradedate|tradedatetime|recordedat|executiontime|executiontimestamp)$/.test(
       headers[index]!,
     ),
   );
-  const valueDates = indices.filter(
-    (index) =>
-      parseTimestamp(samples[index]!) !== null ||
-      dateOnly.test(samples[index]!),
+  const fullTimestamps = indices.filter(
+    (index) => parseTimestamp(samples[index]!) !== null,
   );
-  const date = uniqueColumn(namedDates.length ? namedDates : valueDates);
+  const dateOnlyColumns = indices.filter((index) =>
+    dateOnly.test(samples[index]!),
+  );
+  const dateCandidates = namedDates.length ? namedDates : dateOnlyColumns;
+  const date = uniqueColumn(
+    fullTimestamps.length ? fullTimestamps : dateCandidates,
+  );
   const times = indices.filter((index) =>
     /^(time|tradetime|clocktime)$/.test(headers[index]!),
   );

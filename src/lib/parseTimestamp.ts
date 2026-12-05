@@ -1,7 +1,9 @@
-export function parseTimestamp(value: string): number | null {
+export function parseTimestamp(
+  value: string,
+): number | "sub-millisecond" | null {
   // Year-first input keeps a date like 03/04 from silently switching months.
   const match =
-    /^(\d{4})([-/])(\d{1,2})\2(\d{1,2})[T\s]+(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?\s*(Z|([+-])(\d{2}):?(\d{2}))?$/i.exec(
+    /^(\d{4})([-/])(\d{1,2})\2(\d{1,2})[T\s]+(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?\s*(Z|([+-])(\d{2}):?(\d{2}))?$/i.exec(
       value.trim(),
     );
   if (!match) return null;
@@ -29,6 +31,7 @@ export function parseTimestamp(value: string): number | null {
   const offsetHours = Number(match[11] ?? 0);
   const offsetMinutes = Number(match[12] ?? 0);
   if (offsetHours > 23 || offsetMinutes > 59) return null;
+  if (/[1-9]/.test((match[8] ?? "").slice(3))) return "sub-millisecond";
   const offset =
     (offsetHours * 60 + offsetMinutes) * (match[10] === "-" ? -1 : 1);
   return timestamp.getTime() - offset * 60_000;

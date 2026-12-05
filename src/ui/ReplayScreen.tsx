@@ -11,10 +11,23 @@ import { RuleFields } from "./RuleFields";
 import { StepHeading } from "./StepHeading";
 import { useDelayedLoading, useParsedBalances } from "./useParsedBalances";
 
-const ReplayChart = lazy(() => import("./ReplayChart").then(module => ({ default: module.ReplayChart })));
+const ReplayChart = lazy(() =>
+  import("./ReplayChart").then((module) => ({ default: module.ReplayChart })),
+);
 const exampleRules: Parameters<typeof parseRuleInputs>[0] = {
-  mode: "end-of-day", startingBalance: "10,000", allowedLoss: "1,000", dayEnd: "00:00",
+  mode: "end-of-day",
+  startingBalance: "10,000",
+  allowedLoss: "1,000",
+  dayEnd: "00:00",
 };
+function ChartLoading() {
+  const show = useDelayedLoading(true);
+  return (
+    <div className="reserved-chart" aria-busy="true" role="status">
+      {show ? "Preparing your chart…" : null}
+    </div>
+  );
+}
 export function ReplayScreen() {
   const [rules, setRules] = useState(exampleRules);
   const [text, setText] = useState(exampleBalanceCsv);
@@ -27,8 +40,16 @@ export function ReplayScreen() {
   const parsedRules = useMemo(() => parseRuleInputs(rules), [rules]);
   const busy = reading || !data;
   const delayed = useDelayedLoading(busy);
-  const result = useMemo(() => !busy && !fileError && data?.parsed.kind === "ready" && parsedRules.kind === "ready"
-    ? replayBalances(data.parsed.points, parsedRules.rules) : null, [data, parsedRules, busy, fileError]);
+  const result = useMemo(
+    () =>
+      !busy &&
+      !fileError &&
+      data?.parsed.kind === "ready" &&
+      parsedRules.kind === "ready"
+        ? replayBalances(data.parsed.points, parsedRules.rules)
+        : null,
+    [data, parsedRules, busy, fileError],
+  );
 
   function replaceData(value: string, name: string) {
     generation.current++;
@@ -48,7 +69,9 @@ export function ReplayScreen() {
     } catch {
       if (ticket !== generation.current) return;
       replaceData("", file.name);
-      setFileError("The file could not be opened. Choose it again or paste your balances.");
+      setFileError(
+        "The file could not be opened. Choose it again or paste your balances.",
+      );
     }
   }
   function showExample() {
@@ -57,32 +80,64 @@ export function ReplayScreen() {
   }
   const example = source === "Example data" && text === exampleBalanceCsv;
   const SourceIcon = example ? FlaskConical : FileText;
-  const prompt = fileError ? "Choose a file or paste your balances." : parsedRules.kind === "error" ? "Check your rule settings." : busy
-    ? delayed ? "Reading your balances…" : "Preparing your replay."
-    : data?.parsed.kind === "mapping" ? "Match the columns to see your result."
-    : text.trim() ? "Check the row marked below." : "Add your balances to see your result.";
+  function replayPrompt() {
+    if (fileError) return "Choose a file or paste your balances.";
+    if (parsedRules.kind === "error") return "Check your rule settings.";
+    if (busy) return delayed ? "Reading your balances…" : "";
+    if (data?.parsed.kind === "mapping")
+      return "Match the columns to see your result.";
+    return text.trim()
+      ? "Check your balance data in step 2."
+      : "Add your balances to see your result.";
+  }
+  const prompt = replayPrompt();
 
   return (
     <>
-      <Header/>
+      <Header />
       <main className="page-width main">
         <div className="page-heading">
-          <div><h1>Drawdown replay</h1><p>See when your account reached its loss limit.</p></div>
-          <span className="source-tag" title={source}><SourceIcon size={14}/><span>{source}</span></span>
+          <div>
+            <h1>Drawdown replay</h1>
+            <p>See when your account reached its loss limit.</p>
+          </div>
+          <span className="source-tag" title={source}>
+            <SourceIcon size={14} />
+            <span>{source}</span>
+          </span>
         </div>
-        <ReplaySummary result={result} example={example} prompt={prompt}/>
+        <ReplaySummary result={result} example={example} prompt={prompt} />
         <div className="steps-grid">
-          <RuleFields values={rules} parsed={parsedRules} onChange={setRules}/>
-          <BalanceInput text={text} data={data} loading={delayed} fileError={fileError} onFile={openFile} onText={value => replaceData(value, "Your data")} onMapping={setMapping} onExample={showExample}/>
+          <RuleFields values={rules} parsed={parsedRules} onChange={setRules} />
+          <BalanceInput
+            text={text}
+            data={data}
+            loading={delayed}
+            fileError={fileError}
+            onFile={openFile}
+            onText={(value) => replaceData(value, "Your data")}
+            onMapping={setMapping}
+            onExample={showExample}
+          />
         </div>
         <section className="step-card results-card" aria-labelledby="step-3">
-          <StepHeading step={3} title="See what happened"><ChartNoAxesCombined className="step-icon" aria-hidden="true"/></StepHeading>
+          <StepHeading step={3} title="See what happened">
+            <ChartNoAxesCombined className="step-icon" aria-hidden="true" />
+          </StepHeading>
           <div className="card-body results-body">
-            {result ? <Suspense fallback={<div className="reserved-chart" aria-busy="true"/>}><ReplayChart result={result}/></Suspense>
-            : <p className="empty-chart">{prompt}</p>}
+            {result ? (
+              <Suspense fallback={<ChartLoading />}>
+                <ReplayChart result={result} />
+              </Suspense>
+            ) : (
+              <p className="empty-chart">{prompt}</p>
+            )}
           </div>
         </section>
-        <p className="replay-note">The replay checks each recorded balance. Reaching the loss limit counts as a breach.</p>
+        <p className="replay-note">
+          The replay checks recorded balances in UTC. A day closes at its last
+          entry. Touching the loss limit counts as a breach.
+        </p>
       </main>
     </>
   );

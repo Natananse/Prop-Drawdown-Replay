@@ -1,4 +1,7 @@
-import { calculateLossFloor } from "./calculateLossFloor";
+import {
+  calculateLossFloor,
+  calculateStartingLossFloor,
+} from "./calculateLossFloor";
 import { findFirstBreach } from "./findFirstBreach";
 import type {
   BalancePoint,
@@ -11,8 +14,7 @@ export function replayBalances(
   balances: readonly BalancePoint[],
   rules: ReplayRules,
 ): ReplayResult {
-  const startingFloorCents =
-    rules.startingBalanceCents - rules.allowedLossCents;
+  const startingFloorCents = calculateStartingLossFloor(rules);
   const points: ReplayPoint[] = [];
   let floorCents = startingFloorCents;
   let previous: BalancePoint | undefined;

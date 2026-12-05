@@ -1,0 +1,111 @@
+.field {
+  min-width: 0;
+}
+.field label,
+.mapping-fields legend {
+  display: block;
+  font-size: 0.83rem;
+  line-height: 1.35;
+  font-weight: 620;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.field .helper {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  margin-top: 6px;
+  color: var(--muted-ink);
+}
+.field [data-slot="native-select-wrapper"] {
+  width: 100%;
+}
+.field
+  :is(
+    [data-slot="input"],
+    [data-slot="native-select"],
+    [data-slot="textarea"]
+  ) {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--control-line);
+  border-radius: 7px;
+  padding-inline: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.89rem;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px #112c1c05;
+}
+.field [data-slot="native-select"] {
+  padding-right: 34px;
+  font-weight: 525;
+}
+.field [data-slot="native-select-icon"] {
+  color: var(--muted-ink);
+  opacity: 1;
+}
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+.money-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 17px;
+}
+.money-input {
+  position: relative;
+}
+.money-input span {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-ink);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.money-input [data-slot="input"] {
+  padding-inline-start: 29px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.advanced {
+  border-top: 1px solid var(--line);
+  margin-top: 17px;
+}
+.advanced-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 6px;
+  min-height: 44px;
+}
+.advanced-button {
+  gap: 5px;
+  margin-left: -8px;
+  padding-inline: 8px;
+  color: var(--muted-ink);
+  font-size: 0.78rem;
+}
+.advanced-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.starting-floor {
+  color: var(--muted-ink);
+  font-size: 0.74rem;
+  margin-left: auto;
+}
+.starting-floor b {
+  color: var(--ink);
+  font-weight: 620;
+  margin-left: 3px;
+}
+.rule-fields {
+  padding-bottom: 6px;
+}
+.day-start {
+  max-width: 340px;
+  margin: 5px 0 12px;
+}
