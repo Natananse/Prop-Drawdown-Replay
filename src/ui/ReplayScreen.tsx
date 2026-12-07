@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ChartNoAxesCombined, FileText, FlaskConical } from "lucide-react";
 import { replayBalances } from "../engine/replayBalances";
 import { exampleBalanceCsv } from "../lib/exampleBalanceCsv";
@@ -6,6 +6,7 @@ import { parseRuleInputs } from "../lib/parseRuleInputs";
 import type { ColumnMapping } from "../lib/parseBalanceCsv";
 import { BalanceInput } from "./BalanceInput";
 import { Header } from "./Header";
+import { HeroBackground } from "./HeroBackground";
 import { ReplaySummary } from "./ReplaySummary";
 import { RuleFields } from "./RuleFields";
 import { StepHeading } from "./StepHeading";
@@ -29,6 +30,24 @@ function ChartLoading() {
   );
 }
 export function ReplayScreen() {
+  const chartPanel = useRef<HTMLElement>(null);
+  const [chartRequested, setChartRequested] = useState(false);
+  useEffect(() => {
+    const panel = chartPanel.current;
+    if (!panel || chartRequested) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const timer = window.setTimeout(() => setChartRequested(true), 0);
+      return () => window.clearTimeout(timer);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setChartRequested(true);
+      },
+      { rootMargin: "100px 0px" },
+    );
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [chartRequested]);
   const [rules, setRules] = useState(exampleRules);
   const [text, setText] = useState(exampleBalanceCsv);
   const [source, setSource] = useState("Example data");
@@ -95,49 +114,65 @@ export function ReplayScreen() {
   return (
     <>
       <Header />
-      <main className="page-width main">
-        <div className="page-heading">
-          <div>
-            <h1>Drawdown replay</h1>
-            <p>See when your account reached its loss limit.</p>
+      <main>
+        <HeroBackground>
+          <div className="page-heading">
+            <div>
+              <h1>Drawdown replay</h1>
+              <p>See when your account reached its loss limit.</p>
+            </div>
+            <span className="source-tag" title={source}>
+              <SourceIcon size={14} />
+              <span>{source}</span>
+            </span>
           </div>
-          <span className="source-tag" title={source}>
-            <SourceIcon size={14} />
-            <span>{source}</span>
-          </span>
-        </div>
-        <ReplaySummary result={result} example={example} prompt={prompt} />
-        <div className="steps-grid">
-          <RuleFields values={rules} parsed={parsedRules} onChange={setRules} />
-          <BalanceInput
-            text={text}
-            data={data}
-            loading={delayed}
-            fileError={fileError}
-            onFile={openFile}
-            onText={(value) => replaceData(value, "Your data")}
-            onMapping={setMapping}
-            onExample={showExample}
-          />
-        </div>
-        <section className="step-card results-card" aria-labelledby="step-3">
-          <StepHeading step={3} title="See what happened">
-            <ChartNoAxesCombined className="step-icon" aria-hidden="true" />
-          </StepHeading>
-          <div className="card-body results-body">
-            {result ? (
-              <Suspense fallback={<ChartLoading />}>
-                <ReplayChart result={result} />
-              </Suspense>
-            ) : (
-              <p className="empty-chart">{prompt}</p>
-            )}
+        </HeroBackground>
+        <div className="page-width main">
+          <ReplaySummary result={result} example={example} prompt={prompt} />
+          <div className="steps-grid">
+            <RuleFields
+              values={rules}
+              parsed={parsedRules}
+              onChange={setRules}
+            />
+            <BalanceInput
+              text={text}
+              data={data}
+              loading={delayed}
+              fileError={fileError}
+              onFile={openFile}
+              onText={(value) => replaceData(value, "Your data")}
+              onMapping={setMapping}
+              onExample={showExample}
+            />
           </div>
-        </section>
-        <p className="replay-note">
-          The replay checks recorded balances in UTC. A day closes at its last
-          entry. Touching the loss limit counts as a breach.
-        </p>
+          <section
+            ref={chartPanel}
+            className="step-card results-card"
+            aria-labelledby="step-3"
+            tabIndex={chartRequested ? -1 : 0}
+            onFocus={() => setChartRequested(true)}
+          >
+            <StepHeading step={3} title="See what happened">
+              <ChartNoAxesCombined className="step-icon" aria-hidden="true" />
+            </StepHeading>
+            <div className="card-body results-body">
+              {!chartRequested && result ? (
+                <div className="reserved-chart" />
+              ) : result ? (
+                <Suspense fallback={<ChartLoading />}>
+                  <ReplayChart result={result} />
+                </Suspense>
+              ) : (
+                <p className="empty-chart">{prompt}</p>
+              )}
+            </div>
+          </section>
+          <p className="replay-note">
+            The replay checks recorded balances in UTC. A day closes at its last
+            entry. Touching the loss limit counts as a breach.
+          </p>
+        </div>
       </main>
     </>
   );

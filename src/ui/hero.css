@@ -1,0 +1,143 @@
+.homepage-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f6fbf9;
+  background: radial-gradient(
+    ellipse at 78% 36%,
+    #396368 0,
+    #1d4444 38%,
+    #102b2d 82%
+  );
+}
+.hero-poster,
+.homepage-hero::after,
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.homepage-hero::after {
+  content: "";
+}
+.hero-poster {
+  z-index: -3;
+  object-fit: cover;
+  filter: saturate(0.78) brightness(0.94);
+}
+.hero-poster[hidden] {
+  display: none;
+}
+.hero-video {
+  z-index: -2;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.78) brightness(0.94);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.hero-video[data-visible="true"] {
+  opacity: 1;
+}
+.homepage-hero::after {
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 55%,
+      color-mix(in srgb, var(--page) 6%, transparent) 68%,
+      color-mix(in srgb, var(--page) 40%, transparent) 84%,
+      color-mix(in srgb, var(--page) 88%, transparent) 96%,
+      var(--page) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 48%,
+      rgb(0 10 16 / 0.22) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgb(5 18 25 / 0.78),
+      rgb(7 21 29 / 0.6) 70%,
+      rgb(7 21 29 / 0.7)
+    );
+}
+.hero-content {
+  display: grid;
+  align-content: center;
+  min-height: clamp(14.75rem, 20vw, 17rem);
+  padding-block: 22px clamp(70px, 7vw, 88px);
+}
+.hero-content .page-heading {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+}
+.hero-content .source-tag {
+  order: -1;
+  max-width: min(230px, calc(100% - 176px));
+  color: #d8e8e3;
+  background: rgb(19 36 39 / 0.88);
+  border-color: rgb(215 235 228 / 0.24);
+}
+.hero-content .source-tag svg {
+  color: #b7dbcc;
+}
+.hero-content .page-heading h1 {
+  color: #f9fcfb;
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+}
+.hero-content .page-heading p {
+  color: #e0eae7;
+  font-size: clamp(0.95rem, 1.2vw, 1.04rem);
+}
+button.hero-motion {
+  position: absolute;
+  z-index: 1;
+  right: max(44px, calc((100% - 1112px) / 2));
+  top: 14px;
+  width: 10.25rem;
+  justify-content: flex-start;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  gap: 7px;
+  font-size: 0.76rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(13 29 32 / 0.82);
+  color: #f6faf9;
+}
+button.hero-motion:hover {
+  background: #173d40;
+  color: #fff;
+}
+button.hero-motion:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 850px) {
+  button.hero-motion {
+    right: 24px;
+  }
+}
+@media (max-width: 740px) {
+  button.hero-motion {
+    right: 16px;
+  }
+  .hero-poster,
+  .hero-video {
+    object-position: 65% center;
+  }
+}

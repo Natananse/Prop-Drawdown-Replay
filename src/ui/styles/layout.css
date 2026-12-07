@@ -52,8 +52,17 @@
   font-size: 0.76rem;
   margin-top: 14px;
 }
-.empty-chart,
-.reserved-chart {
+.reserved-chart,
+.replay-chart {
+  min-height: calc(clamp(220px, 25vw, 300px) + 139px);
+}
+@media (max-width: 420px) {
+  .reserved-chart,
+  .replay-chart {
+    min-height: calc(clamp(220px, 25vw, 300px) + 163px);
+  }
+}
+.empty-chart {
   min-height: 330px;
 }
 .empty-chart {
