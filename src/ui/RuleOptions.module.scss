@@ -1,0 +1,107 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.choices {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+
+  legend {
+    padding: 0;
+    font-size: var(--fs-sm);
+    font-weight: 550;
+    margin-block-end: t.s(3);
+  }
+  p {
+    margin-block-start: t.s(3);
+  }
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: t.s(2);
+}
+.choice {
+  display: grid;
+  gap: t.s(3);
+  position: relative;
+  cursor: pointer;
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  padding: t.s(4);
+  color: var(--muted);
+  background: var(--page);
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  svg {
+    width: t.s(13);
+    height: t.s(7);
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &:hover {
+    border-color: var(--line-strong);
+  }
+  &:has(input:focus-visible) {
+    @include m.focus-ring;
+  }
+  &:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--raised);
+    color: var(--ink);
+  }
+}
+.baseline {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.indicator {
+  position: absolute;
+  inset-inline-end: t.s(3);
+  inset-block-start: t.s(3);
+  border: var(--hairline) solid var(--line-strong);
+  border-radius: var(--pill);
+  width: t.s(3.5);
+  height: t.s(3.5);
+}
+input:checked + .indicator {
+  border-color: currentColor;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: t.s(0.75);
+    border-radius: inherit;
+    background: currentColor;
+  }
+}
+@include m.mobile {
+  .options {
+    grid-template-columns: 1fr;
+  }
+  .choice {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding: t.s(2.5) t.s(4);
+    min-height: t.s(12);
+    padding-inline-end: t.s(10);
+    svg {
+      width: t.s(9);
+      height: t.s(5);
+    }
+  }
+  .indicator {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

@@ -1,0 +1,81 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+.intro {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: t.s(5);
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: clamp(#{t.s(24)}, 6vw, #{t.s(28)}) var(--gutter) t.s(18);
+  h1 {
+    font-size: var(--type-hero);
+    letter-spacing: -0.054em;
+    line-height: 0.99;
+    font-weight: 560;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    background: var(--headline-ember);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  p {
+    max-width: 54ch;
+    font-size: clamp(var(--fs-base), 1.45vw, var(--fs-md));
+    color: var(--muted);
+    text-wrap: balance;
+  }
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: t.s(2.5);
+  padding: t.s(1.25) t.s(3);
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--pill);
+  background: var(--glass);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 550;
+  span {
+    width: t.s(1.5);
+    height: t.s(1.5);
+    border-radius: var(--pill);
+    background: var(--accent);
+  }
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: t.s(3);
+  margin-top: t.s(1);
+}
+@include m.mobile {
+  .intro {
+    padding: t.s(16) t.s(4) t.s(16);
+    gap: t.s(4.5);
+  }
+  .intro h1 {
+    font-size: clamp(#{t.s(8)}, 9.8vw, #{t.s(15)});
+  }
+  .actions {
+    gap: t.s(2);
+    flex-wrap: wrap;
+    [data-slot="button"][data-size="lg"] {
+      font-size: var(--fs-sm);
+      padding: t.s(2.5) t.s(3);
+      min-height: t.s(12);
+      gap: t.s(1.5);
+    }
+    a svg {
+      display: none;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .intro h1 em {
+    -webkit-text-fill-color: CanvasText;
+  }
+}

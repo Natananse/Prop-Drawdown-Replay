@@ -1,0 +1,36 @@
+@use "../styles/tokens" as t;
+
+.details {
+  min-width: 0;
+  border-top: var(--hairline) solid var(--line);
+  padding-top: t.s(2);
+}
+.toggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.table {
+  width: 100%;
+  margin-top: t.s(2);
+  font-variant-numeric: tabular-nums;
+  th:not(:first-child),
+  td:not(:first-child) {
+    text-align: end;
+  }
+}
+.breach {
+  display: inline-flex;
+  align-items: center;
+  gap: t.s(1);
+  margin-inline-start: t.s(2);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+}
+.pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.s(1);
+  padding-top: t.s(2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}

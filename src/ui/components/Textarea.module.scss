@@ -1,0 +1,9 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+.textarea {
+  @include m.field;
+  min-height: t.s(27);
+  resize: vertical;
+  font-family: var(--mono);
+  line-height: 1.6;
+}

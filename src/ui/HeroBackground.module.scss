@@ -1,0 +1,148 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+.home,
+.pricing {
+  position: relative;
+  isolation: isolate;
+}
+.home {
+  overflow: hidden;
+  --media-opacity: 0.055;
+  --media-filter: grayscale(1) contrast(0.7);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  &::before {
+    @include m.glow;
+  }
+  &::after {
+    background-image:
+      linear-gradient(
+        to right,
+        var(--line) var(--hairline),
+        transparent var(--hairline)
+      ),
+      linear-gradient(
+        to bottom,
+        var(--line) var(--hairline),
+        transparent var(--hairline)
+      );
+    background-size: t.s(12) t.s(12);
+    opacity: 0.28;
+    mask-image: radial-gradient(ellipse at 50% 52%, black, transparent 70%);
+  }
+}
+.pricing {
+  overflow: hidden;
+  --media-opacity: 1;
+  --media-filter: none;
+  color: #f4eeea;
+  background: #171b19;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #101112 6%,
+      rgb(16 17 18 / 79%) 36%,
+      transparent 72%
+    );
+  }
+  .content {
+    @include m.container;
+    min-height: clamp(#{t.s(78)}, 31vw, #{t.s(115)});
+    display: grid;
+    align-content: center;
+    padding-block: t.s(18);
+  }
+}
+.poster,
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  filter: var(--media-filter);
+}
+.poster {
+  z-index: -3;
+  opacity: var(--media-opacity);
+}
+.poster[hidden] {
+  display: none;
+}
+.video {
+  z-index: -2;
+  opacity: 0;
+}
+.video[data-visible="true"] {
+  opacity: var(--media-opacity);
+}
+.home .poster,
+.home .video {
+  mask-image: linear-gradient(transparent, black 34%, black 75%, transparent);
+}
+button.motion {
+  position: absolute;
+  z-index: 1;
+  inset: auto max(var(--gutter), calc((100% - var(--content)) / 2)) t.s(3.5)
+    auto;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  svg {
+    width: t.s(3);
+    height: t.s(3);
+  }
+}
+.pricing button.motion {
+  inset-block: t.s(3) auto;
+  color: #fff;
+  background: rgb(12 12 13 / 85%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home::before {
+    animation: breathe 10s ease-in-out infinite alternate;
+  }
+  .video {
+    transition: opacity var(--speed) ease;
+  }
+  .home[data-paused="true"]::before {
+    animation-play-state: paused;
+  }
+  @keyframes breathe {
+    to {
+      opacity: 0.78;
+    }
+  }
+}
+@include m.mobile {
+  .pricing .poster,
+  .pricing .video {
+    object-position: 85% center;
+  }
+  .pricing::after {
+    background: linear-gradient(
+      to top,
+      rgb(9 9 10 / 97%),
+      rgb(9 9 10 / 75%) 38%,
+      transparent 83%
+    );
+  }
+  .pricing .content {
+    align-content: end;
+    padding-block: t.s(16) t.s(12);
+  }
+  button.motion {
+    inset-block-end: t.s(2);
+  }
+}

@@ -1,6 +1,9 @@
 import type { ColumnMapping } from "../lib/parseBalanceCsv";
 import { NativeSelect } from "./components/native-select";
 
+import styles from "./ColumnFields.module.scss";
+import tool from "./ReplayTool.module.scss";
+
 const fields = [
   {
     key: "date",
@@ -29,10 +32,10 @@ export function ColumnFields({
   onChange: (value: Partial<ColumnMapping>) => void;
 }) {
   return (
-    <fieldset className="mapping-fields">
+    <fieldset className={styles.mapping}>
       <legend>Match your columns</legend>
       {fields.map(({ key, label, example }) => (
-        <div className="field" key={key}>
+        <div className={styles.field} key={key}>
           <label htmlFor={`column-${key}`}>{label}</label>
           <NativeSelect
             id={`column-${key}`}
@@ -55,7 +58,7 @@ export function ColumnFields({
               </option>
             ))}
           </NativeSelect>
-          <p className="helper" id={`column-help-${key}`}>
+          <p className={tool.hint} id={`column-help-${key}`}>
             {example}
           </p>
         </div>

@@ -1,0 +1,122 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+.header {
+  @include m.glass-surface;
+  position: sticky;
+  top: t.s(3);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.s(4);
+  width: min(t.s(240), calc(100% - 2 * var(--gutter)));
+  min-height: t.s(16);
+  margin: t.s(5) auto 0;
+  padding: t.s(1.5) t.s(3) t.s(1.5) t.s(5);
+  border-radius: var(--pill);
+}
+.links,
+.actions {
+  display: flex;
+  align-items: center;
+}
+.links {
+  gap: t.s(5);
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    &:hover,
+    &[aria-current="page"] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: t.s(1.5);
+    }
+  }
+}
+.actions {
+  gap: t.s(2);
+}
+.theme,
+.menu {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--pill);
+  svg {
+    width: t.s(4.5);
+    height: t.s(4.5);
+  }
+  &:hover {
+    color: var(--ink);
+    background: var(--raised);
+  }
+}
+.theme select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.theme:has(:focus-visible) {
+  @include m.focus-ring;
+}
+.menu {
+  display: none;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: t.s(4);
+  top: t.s(-32);
+  padding: t.s(3);
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  &:focus-visible {
+    top: 100%;
+  }
+}
+@include m.mobile {
+  .header {
+    top: t.s(2);
+    width: calc(100% - #{t.s(4)});
+    gap: t.s(1);
+    margin-top: t.s(2);
+    min-height: t.s(14);
+    padding: t.s(1) t.s(1.5) t.s(1) t.s(3);
+  }
+  .menu {
+    display: grid;
+  }
+  .navigation {
+    margin-inline-start: auto;
+  }
+  .actions {
+    gap: 0;
+  }
+  .actions a svg {
+    display: none;
+  }
+  .links {
+    @include m.glass-surface;
+    position: absolute;
+    inset: calc(100% + #{t.s(2)}) 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: t.s(2) t.s(4);
+    background: var(--surface);
+    &[data-open="false"] {
+      display: none;
+    }
+  }
+}

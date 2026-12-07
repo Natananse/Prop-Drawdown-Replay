@@ -1,0 +1,65 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.timeline {
+  border-block-start: var(--hairline) solid var(--line);
+  padding-block-start: t.s(6);
+
+  h4 {
+    font-family: var(--display);
+    font-size: var(--fs-md);
+    font-weight: 550;
+    letter-spacing: -0.025em;
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: t.s(4) 0 0;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, t.s(38)) 1fr;
+    gap: t.s(3);
+    padding: 0 0 t.s(4) t.s(5);
+    font-size: var(--fs-sm);
+    align-items: baseline;
+
+    &::before {
+      position: absolute;
+      inset-inline-start: 0;
+      top: t.s(1.75);
+      content: "";
+      width: t.s(2);
+      height: t.s(2);
+      border: var(--hairline) solid var(--helper);
+      border-radius: var(--pill);
+      background: var(--surface);
+    }
+    &:not(:last-child)::after {
+      position: absolute;
+      content: "";
+      inset-inline-start: t.s(1);
+      inset-block: t.s(3.75) calc(-1 * #{t.s(1.75)});
+      width: var(--hairline);
+      background: var(--line-strong);
+    }
+    &:last-child {
+      padding-block-end: 0;
+    }
+    &[data-breach="true"]::before {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+  }
+  time {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+}
+@include m.mobile {
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: t.s(1);
+  }
+}

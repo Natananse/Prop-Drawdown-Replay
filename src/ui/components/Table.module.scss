@@ -1,0 +1,21 @@
+@use "../../styles/tokens" as t;
+.wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    padding: t.s(3) t.s(2);
+    text-align: start;
+    border-bottom: var(--hairline) solid var(--line);
+  }
+  th {
+    font-weight: 500;
+    color: var(--muted);
+  }
+}

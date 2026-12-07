@@ -1,0 +1,33 @@
+@use "../styles/tokens" as t;
+
+.chart {
+  display: grid;
+  gap: t.s(3);
+  min-width: 0;
+}
+.header,
+.exports {
+  display: flex;
+  align-items: center;
+}
+.header {
+  justify-content: space-between;
+  gap: t.s(2);
+  flex-wrap: wrap;
+}
+.header h4 {
+  font: 600 var(--fs-md) var(--display);
+  margin: 0;
+}
+.exports {
+  gap: t.s(1);
+}
+.note,
+.error {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.error {
+  color: var(--accent);
+}

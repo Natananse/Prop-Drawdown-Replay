@@ -1,0 +1,119 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.plans {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: t.s(4);
+}
+
+.free,
+.pro {
+  @include m.glass-surface;
+  min-width: 0;
+  padding: clamp(t.s(6), 3vw, t.s(10));
+  border-radius: var(--r-lg);
+}
+
+.name {
+  font: 600 var(--fs-lg) / 1.2 var(--display);
+}
+.free > a {
+  width: fit-content;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: t.s(2);
+  margin-block: t.s(4) t.s(6);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+
+  strong {
+    color: var(--ink);
+    font: 550 clamp(t.s(11), 5vw, t.s(15)) / 1 var(--display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.055em;
+  }
+}
+
+.features {
+  display: grid;
+  gap: t.s(3);
+  padding: t.s(6) 0;
+  margin: 0;
+  border-top: var(--hairline) solid var(--line);
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+
+  li {
+    display: flex;
+    gap: t.s(2);
+    align-items: center;
+  }
+  svg {
+    width: t.s(4);
+    height: t.s(4);
+    color: var(--ink);
+    flex: none;
+  }
+}
+
+.pro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto calc(-1 * t.s(15)) calc(-1 * t.s(28)) auto;
+    z-index: -1;
+    width: t.s(65);
+    aspect-ratio: 1;
+    opacity: 0.6;
+    background: repeating-radial-gradient(
+      circle,
+      transparent 0 t.s(4),
+      var(--line) t.s(4) calc(t.s(4) + var(--hairline))
+    );
+    border-radius: var(--pill);
+  }
+}
+
+.proTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.proTop svg {
+  width: t.s(5);
+  height: t.s(5);
+  color: var(--helper);
+}
+
+.planned {
+  margin-block: t.s(4) t.s(6);
+  color: var(--muted);
+  font: 500 clamp(t.s(9), 4vw, t.s(13)) / 1.15 var(--display);
+  letter-spacing: -0.04em;
+}
+
+.proCopy {
+  max-width: 31ch;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+
+@include m.mobile {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    gap: t.s(3);
+  }
+  .pro::after {
+    display: none;
+  }
+}

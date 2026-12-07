@@ -1,0 +1,16 @@
+@use "../../styles/tokens" as t;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: t.s(2);
+  width: fit-content;
+  min-height: var(--target);
+  color: var(--ink);
+  font: 650 var(--fs-md)/1 var(--display);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  svg {
+    width: t.s(8);
+    height: t.s(8);
+  }
+}

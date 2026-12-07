@@ -1,35 +1,22 @@
-import { ChevronDown, SlidersHorizontal } from "lucide-react";
-import type { parseRuleInputs } from "../lib/parseRuleInputs";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { calculateStartingLossFloor } from "../engine/calculateLossFloor";
+import { RuleOptions } from "./RuleOptions";
 import { formatMoney } from "../lib/formatReplay";
+import type { parseRuleInputs } from "../lib/parseRuleInputs";
 import { Button } from "./components/button";
 import { Input } from "./components/input";
-import { NativeSelect } from "./components/native-select";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "./components/collapsible";
+import { Collapsible, CollapsibleTrigger } from "./components/collapsible";
 import { StepHeading } from "./StepHeading";
-import type { LossLimitMode } from "../engine/replayTypes";
+import styles from "./RuleFields.module.scss";
+import tool from "./ReplayTool.module.scss";
+
 type RuleFieldsValue = Parameters<typeof parseRuleInputs>[0];
-const modeHelp = {
-  "end-of-day": "A new closing high raises tomorrow’s limit, e.g. by $200.",
-  intraday: "A new balance high raises the limit immediately, e.g. by $200.",
-  fixed: "Your starting limit stays fixed, e.g. at $9,000.",
-};
 const moneyFields = [
-  {
-    key: "startingBalance",
-    label: "Starting balance",
-    help: "Your opening balance, e.g. $10,000.",
-  },
-  {
-    key: "allowedLoss",
-    label: "Allowed loss",
-    help: "Your loss allowance, e.g. $1,000.",
-  },
+  { key: "startingBalance", label: "Starting balance" },
+  { key: "allowedLoss", label: "Allowed loss" },
 ] as const;
+
 export function RuleFields({
   values,
   parsed,
@@ -37,8 +24,9 @@ export function RuleFields({
 }: {
   values: RuleFieldsValue;
   parsed: ReturnType<typeof parseRuleInputs>;
-  onChange: (value: RuleFieldsValue) => void;
+  onChange: (values: RuleFieldsValue) => void;
 }) {
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   function change<K extends keyof RuleFieldsValue>(
     key: K,
     value: RuleFieldsValue[K],
@@ -47,34 +35,18 @@ export function RuleFields({
   }
   const invalid = parsed.kind === "error" ? parsed.field : null;
   return (
-    <section className="step-card rule-card" aria-labelledby="step-1">
-      <StepHeading step={1} title="Choose rules">
-        <SlidersHorizontal className="step-icon" aria-hidden="true" />
-      </StepHeading>
-      <div className="card-body rule-fields">
-        <div className="field">
-          <label htmlFor="rule-mode">Loss limit rule</label>
-          <NativeSelect
-            id="rule-mode"
-            value={values.mode}
-            onChange={(event) =>
-              change("mode", event.target.value as LossLimitMode)
-            }
-            aria-describedby="rule-help"
-          >
-            <option value="end-of-day">Rises at day’s end</option>
-            <option value="intraday">Rises at each new high</option>
-            <option value="fixed">Stays fixed</option>
-          </NativeSelect>
-          <p className="helper" id="rule-help">
-            {modeHelp[values.mode]}
-          </p>
-        </div>
-        <div className="money-fields">
-          {moneyFields.map(({ key, label, help }) => (
-            <div className="field" key={key}>
+    <section className={tool.step} aria-labelledby="step-1">
+      <StepHeading step={1} title="Choose rules" />
+      <div className={styles.fields}>
+        <RuleOptions
+          value={values.mode}
+          onChange={(mode) => change("mode", mode)}
+        />
+        <div className={styles.money}>
+          {moneyFields.map(({ key, label }) => (
+            <div className={styles.field} key={key}>
               <label htmlFor={key}>{label}</label>
-              <div className="money-input">
+              <div className={styles.amount}>
                 <span aria-hidden="true">$</span>
                 <Input
                   id={key}
@@ -83,57 +55,60 @@ export function RuleFields({
                   value={values[key]}
                   onChange={(event) => change(key, event.target.value)}
                   aria-invalid={invalid === key}
-                  aria-describedby={
-                    invalid === key ? "rule-error" : `${key}-help`
-                  }
+                  aria-describedby={invalid === key ? "rule-error" : undefined}
                 />
               </div>
-              <p className="helper" id={`${key}-help`}>
-                {help}
-              </p>
             </div>
           ))}
         </div>
         {parsed.kind === "error" && (
-          <p id="rule-error" className="field-error" role="alert">
+          <p id="rule-error" className={tool.error} role="alert">
             {parsed.message}
           </p>
         )}
-        <Collapsible className="advanced">
-          <div className="advanced-line">
+        <Collapsible
+          className={styles.advanced}
+          open={advancedOpen}
+          onOpenChange={setAdvancedOpen}
+        >
+          <div className={styles.advancedRow}>
             {values.mode === "end-of-day" && (
-              <CollapsibleTrigger asChild>
-                <Button className="advanced-button" variant="ghost">
-                  Advanced <ChevronDown size={15} />
+              <CollapsibleTrigger asChild aria-controls="advanced-rules">
+                <Button
+                  type="button"
+                  className={styles.advancedToggle}
+                  variant="ghost"
+                >
+                  Advanced <ChevronDown aria-hidden="true" />
                 </Button>
               </CollapsibleTrigger>
             )}
             {parsed.kind === "ready" && (
-              <p className="starting-floor">
+              <p className={styles.startingLimit}>
                 Starting limit{" "}
                 <b>{formatMoney(calculateStartingLossFloor(parsed.rules))}</b>
               </p>
             )}
           </div>
           {values.mode === "end-of-day" && (
-            <CollapsibleContent>
-              <div className="field day-start">
-                <label htmlFor="day-start">
-                  New trading day starts at (UTC)
-                </label>
+            <div id="advanced-rules" hidden={!advancedOpen}>
+              <div className={styles.dayStart}>
+                <label htmlFor="day-start">Trading day starts at (UTC)</label>
                 <Input
                   id="day-start"
                   type="time"
                   value={values.dayEnd}
-                  onChange={(e) => change("dayEnd", e.target.value)}
-                  aria-describedby="day-help"
+                  onChange={(event) => change("dayEnd", event.target.value)}
+                  aria-describedby={
+                    invalid === "dayEnd" ? "rule-error" : "day-help"
+                  }
                   aria-invalid={invalid === "dayEnd"}
                 />
-                <p className="helper" id="day-help">
-                  Use your account’s daily reset time, e.g. 17:00 UTC.
+                <p id="day-help" className={tool.hint}>
+                  Use the daily reset time from your account rules.
                 </p>
               </div>
-            </CollapsibleContent>
+            </div>
           )}
         </Collapsible>
       </div>

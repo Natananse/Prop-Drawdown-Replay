@@ -1,0 +1,98 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.snapshot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: t.s(6);
+  border-inline-end: var(--hairline) solid var(--line);
+}
+.metricLabel {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.amount {
+  margin-top: t.s(1.5);
+  font: 550 clamp(#{t.s(8)}, 4vw, #{t.s(12)})/1.08 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+}
+.status,
+.safe {
+  display: inline-flex;
+  align-items: center;
+  gap: t.s(1);
+  margin-top: t.s(3);
+  padding: t.s(1) t.s(2);
+  background: var(--accent-wash);
+  color: var(--accent);
+  border-radius: var(--pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.safe {
+  color: var(--safe);
+  background: var(--raised);
+}
+.metrics {
+  width: 100%;
+  display: grid;
+  gap: t.s(2);
+  padding-top: t.s(4);
+  margin: t.s(4) 0 0;
+  border-top: var(--hairline) solid var(--line);
+  div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: t.s(2);
+  }
+  dt {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+  dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--fs-sm);
+    font-weight: 550;
+  }
+}
+.time {
+  margin: auto 0 0;
+  padding-top: t.s(4);
+  color: var(--helper);
+  font-size: var(--fs-xs);
+}
+@include m.mobile {
+  .snapshot {
+    position: relative;
+    padding: t.s(4);
+    border: 0;
+  }
+  .amount {
+    font-size: var(--fs-xl);
+  }
+  .status,
+  .safe {
+    position: absolute;
+    right: t.s(4);
+    top: t.s(4);
+    margin: 0;
+  }
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.s(4);
+    margin-top: t.s(3);
+    padding: 0;
+    border: 0;
+  }
+  .metrics div {
+    gap: t.s(1.5);
+  }
+  .time {
+    display: none;
+  }
+}

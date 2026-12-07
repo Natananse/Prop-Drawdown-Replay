@@ -1,0 +1,93 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.tool {
+  width: min(calc(100% - #{t.s(10)}), var(--tool-width));
+  margin-inline: auto;
+  padding-block-start: var(--section);
+  display: grid;
+  gap: t.s(5);
+  scroll-margin-block-start: t.s(6);
+  min-width: 0;
+}
+
+.intro {
+  margin-block-end: t.s(4);
+  text-align: center;
+
+  h2 {
+    font: inherit;
+    font-family: var(--display);
+    font-size: var(--type-section);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    font-weight: 600;
+  }
+
+  p {
+    margin-block-start: t.s(3);
+    color: var(--muted);
+    font-size: var(--fs-base);
+  }
+}
+
+.step {
+  min-width: 0;
+  padding: t.s(8);
+  background: var(--surface);
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--r-lg);
+  scroll-margin-block-start: t.s(3);
+}
+
+.result {
+  display: grid;
+  gap: t.s(7);
+  min-width: 0;
+}
+
+.empty {
+  border: var(--hairline) dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  min-height: t.s(31);
+  padding: t.s(5);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: t.s(3);
+  color: var(--muted);
+  text-align: center;
+  font-size: var(--fs-sm);
+
+  svg {
+    width: t.s(6);
+    height: t.s(6);
+    color: var(--helper);
+  }
+}
+
+.hint,
+.pending {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: t.s(2);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+}
+
+@include m.mobile {
+  .tool {
+    width: calc(100% - #{t.s(8)});
+    gap: t.s(4);
+  }
+
+  .step {
+    padding: t.s(5);
+  }
+}

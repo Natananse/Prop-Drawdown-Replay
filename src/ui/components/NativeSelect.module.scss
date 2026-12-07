@@ -1,0 +1,21 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+.wrapper {
+  position: relative;
+  min-width: 0;
+}
+.select {
+  @include m.field;
+  appearance: none;
+  padding-right: t.s(10);
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: t.s(3);
+  width: t.s(4);
+  height: t.s(4);
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+}

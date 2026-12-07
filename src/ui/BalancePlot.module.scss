@@ -1,0 +1,140 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.frame,
+.compact {
+  --chart-balance: var(--ink);
+  --chart-floor: var(--helper);
+  --chart-breach: var(--accent);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: t.s(80);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  touch-action: pan-y;
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+.compact {
+  height: t.s(49);
+}
+
+.surface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tick,
+.label {
+  font: 500 var(--fs-xs) var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.tick {
+  fill: var(--helper);
+}
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.tintTop {
+  stop-color: var(--ink);
+  stop-opacity: 0.015;
+}
+.tintBottom {
+  stop-color: var(--ink);
+  stop-opacity: 0.085;
+}
+.balance,
+.limit {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.balance {
+  stroke: var(--chart-balance);
+  stroke-width: 2.1;
+}
+.limit {
+  stroke: var(--chart-floor);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.marker {
+  stroke: var(--surface);
+  stroke-width: 2;
+  fill: var(--chart-breach);
+}
+.cross {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.callout {
+  fill: var(--surface);
+  stroke: var(--chart-breach);
+  stroke-opacity: 0.65;
+}
+.label {
+  fill: var(--chart-breach);
+}
+.guide {
+  stroke: var(--helper);
+  stroke-dasharray: 2 4;
+  stroke-width: 1;
+}
+.dot,
+.floorDot {
+  fill: var(--chart-balance);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.floorDot {
+  fill: var(--chart-floor);
+}
+.tooltip,
+.tooltipRight {
+  position: absolute;
+  top: t.s(2);
+  left: t.s(2);
+  display: grid;
+  gap: t.s(1);
+  max-width: calc(100% - t.s(4));
+  padding: t.s(3) t.s(4);
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--hairline) solid var(--line-strong);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+  b {
+    margin-bottom: t.s(1);
+  }
+  span {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: t.s(4);
+    color: var(--muted);
+  }
+  strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+}
+.tooltipRight {
+  left: auto;
+  right: t.s(2);
+}
+
+@include m.mobile {
+  .frame {
+    height: t.s(60);
+  }
+  .compact {
+    height: t.s(42);
+  }
+}

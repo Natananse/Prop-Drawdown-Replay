@@ -1,0 +1,86 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.fields,
+.field,
+.dayStart {
+  display: grid;
+  min-width: 0;
+}
+.fields {
+  gap: t.s(5);
+}
+.field,
+.dayStart {
+  gap: t.s(2);
+}
+.fields label {
+  font-size: var(--fs-sm);
+  font-weight: 550;
+}
+.money {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: t.s(4);
+}
+.amount {
+  position: relative;
+  span {
+    position: absolute;
+    inset-inline-start: t.s(3.5);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--helper);
+    font-size: var(--fs-sm);
+    pointer-events: none;
+  }
+  input {
+    width: 100%;
+    padding-inline-start: t.s(8);
+  }
+}
+.advanced {
+  border-block-start: var(--hairline) solid var(--line);
+  padding-block-start: t.s(2);
+}
+.advancedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.s(3);
+  flex-wrap: wrap;
+}
+.advancedToggle {
+  svg {
+    width: t.s(4);
+    height: t.s(4);
+  }
+  &[data-state="open"] svg {
+    transform: rotate(180deg);
+  }
+}
+.startingLimit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: t.s(2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+
+  b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+.dayStart {
+  padding-block-start: t.s(4);
+  input {
+    max-width: t.s(55);
+  }
+}
+@include m.mobile {
+  .money {
+    gap: t.s(3);
+  }
+}

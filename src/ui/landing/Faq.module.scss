@@ -1,0 +1,75 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.faq {
+  @include m.container;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: start;
+  gap: t.s(12);
+  padding-block: var(--section);
+
+  h2 {
+    max-width: 13ch;
+    font: 550 var(--type-section) / 1.08 var(--display);
+    letter-spacing: -0.045em;
+  }
+}
+
+.items {
+  min-width: 0;
+  border-top: var(--hairline) solid var(--line-strong);
+}
+.item {
+  border-bottom: var(--hairline) solid var(--line);
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: t.s(4);
+    min-height: t.s(15);
+    padding-block: t.s(3);
+    cursor: pointer;
+    color: var(--ink);
+    font-weight: 550;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    @include m.focus-ring;
+  }
+
+  svg {
+    width: t.s(4);
+    height: t.s(4);
+    flex: none;
+    color: var(--muted);
+  }
+
+  &[open] svg {
+    transform: rotate(45deg);
+  }
+
+  p {
+    max-width: 65ch;
+    padding-block-end: t.s(5);
+    padding-inline-end: t.s(8);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+  }
+}
+
+@include m.mobile {
+  .faq {
+    grid-template-columns: 1fr;
+    gap: t.s(6);
+  }
+  .faq h2 {
+    max-width: none;
+  }
+}

@@ -1,3 +1,12 @@
+import type { parseRuleInputs } from "./parseRuleInputs";
+
+export const exampleRuleInputs: Parameters<typeof parseRuleInputs>[0] = {
+  mode: "end-of-day",
+  startingBalance: "10,000",
+  allowedLoss: "1,000",
+  dayEnd: "00:00",
+};
+
 export const exampleBalanceCsv = `Date and time,Balance
 2026-03-12 09:30,10000
 2026-03-12 10:45,10110

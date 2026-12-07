@@ -12,6 +12,8 @@ import {
   TableRow,
 } from "./components/table";
 
+import styles from "./ReplayTable.module.scss";
+
 const pageSize = 50;
 const fullDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -29,11 +31,11 @@ export function ReplayTable({ result }: { result: ReplayResult }) {
   const page = Math.min(requestedPage, totalPages - 1);
   const start = page * pageSize;
   return (
-    <div className="chart-details">
+    <div className={styles.details}>
       <Button
         type="button"
         variant="ghost"
-        className="chart-table-toggle"
+        className={styles.toggle}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
@@ -45,7 +47,7 @@ export function ReplayTable({ result }: { result: ReplayResult }) {
         {open && (
           <>
             <Table
-              className="replay-table"
+              className={styles.table}
               aria-label="Recorded balances and loss limits, in UTC"
             >
               <TableHeader>
@@ -64,7 +66,7 @@ export function ReplayTable({ result }: { result: ReplayResult }) {
                         <span>{formatTime(point.time)}</span>
                       </time>
                       {start + index === firstBreachIndex && (
-                        <span className="table-breach">
+                        <span className={styles.breach}>
                           <CircleX size={12} /> First breach
                         </span>
                       )}
@@ -76,7 +78,7 @@ export function ReplayTable({ result }: { result: ReplayResult }) {
               </TableBody>
             </Table>
             {totalPages > 1 && (
-              <div className="chart-table-pages">
+              <div className={styles.pages}>
                 <Button
                   type="button"
                   variant="ghost"

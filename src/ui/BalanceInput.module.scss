@@ -1,0 +1,104 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.fields {
+  display: grid;
+  gap: t.s(4);
+}
+
+.dropZone {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  cursor: pointer;
+  text-align: center;
+  min-height: t.s(34);
+  padding: t.s(5);
+  border: var(--hairline) dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  background: var(--page);
+  gap: t.s(1.5);
+
+  svg {
+    color: var(--ink);
+    width: t.s(6);
+    height: t.s(6);
+    margin-block-end: t.s(1);
+  }
+  strong {
+    font-size: var(--fs-base);
+    color: var(--ink);
+    font-weight: 550;
+  }
+  span {
+    font-size: var(--fs-sm);
+  }
+  &:hover,
+  &[data-dragging="true"] {
+    border-color: var(--ink);
+    background: var(--raised);
+  }
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+.paste {
+  display: grid;
+  min-width: 0;
+  gap: t.s(2);
+}
+.paste textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--mono);
+}
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.s(1);
+  flex-wrap: wrap;
+
+  label {
+    font-size: var(--fs-sm);
+    font-weight: 550;
+  }
+  button {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: t.s(1);
+  }
+}
+.feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: t.s(2);
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+
+  &:empty {
+    display: none;
+  }
+  span,
+  a {
+    display: inline-flex;
+    gap: t.s(2);
+    align-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  a {
+    min-height: t.s(11);
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: t.s(1);
+  }
+  svg {
+    flex: none;
+    width: t.s(4);
+    height: t.s(4);
+  }
+}

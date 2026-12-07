@@ -1,6 +1,5 @@
 import { defineConfig, type Connect } from "vite";
 import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
 
 function usePricingDirectory(server: { middlewares: Connect.Server }) {
   server.middlewares.use((request, response, next) => {
@@ -14,7 +13,6 @@ function usePricingDirectory(server: { middlewares: Connect.Server }) {
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss(),
     {
       name: "pricing-directory",
       configureServer: usePricingDirectory,

@@ -1,0 +1,82 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.guide {
+  @include m.container;
+  padding-block-start: var(--section);
+}
+
+.title {
+  margin-block-end: t.s(9);
+  font: 550 var(--type-section) / 1.08 var(--display);
+  letter-spacing: -0.045em;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: t.s(4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step {
+  @include m.glass-surface;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0;
+  border-radius: var(--r-lg);
+  padding: clamp(t.s(5), 2.5vw, t.s(8));
+
+  h3 {
+    margin: t.s(8) 0 t.s(2);
+    color: var(--ink);
+    font: 600 var(--fs-lg) / 1.2 var(--display);
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+  }
+}
+
+.stepTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+
+  svg {
+    width: t.s(7);
+    height: t.s(7);
+    stroke-width: 1.5;
+  }
+
+  span {
+    color: var(--helper);
+    font: 500 var(--fs-xs) / 1 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@include m.mobile {
+  .title {
+    margin-block-end: t.s(6);
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: t.s(3);
+  }
+  .step {
+    display: block;
+    grid-row: auto;
+  }
+  .step h3 {
+    margin-block-start: t.s(4);
+  }
+}

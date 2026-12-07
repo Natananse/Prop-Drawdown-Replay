@@ -1,17 +1,6 @@
 import { chartImage } from "./chartImage";
 import { saveDownload } from "./saveDownload";
 
-function chartBackground(svg: SVGSVGElement): string {
-  let element = svg.parentElement;
-  while (element) {
-    const color = getComputedStyle(element).backgroundColor;
-    if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)")
-      return color;
-    element = element.parentElement;
-  }
-  return "white";
-}
-
 function drawLegend(
   context: CanvasRenderingContext2D,
   y: number,
@@ -36,7 +25,7 @@ function drawLegend(
       context.fillStyle = context.strokeStyle;
       context.fill();
       context.beginPath();
-      context.strokeStyle = "white";
+      context.strokeStyle = style.getPropertyValue("--surface").trim();
       context.moveTo(x + 8, y - 3);
       context.lineTo(x + 14, y + 3);
       context.moveTo(x + 14, y - 3);
@@ -76,7 +65,7 @@ export async function exportChartPng(
     );
   const style = getComputedStyle(svg);
   context.scale(2, 2);
-  context.fillStyle = chartBackground(svg);
+  context.fillStyle = style.getPropertyValue("--surface").trim();
   context.fillRect(0, 0, exportWidth, exportHeight);
   context.fillStyle = style.color;
   context.font = "600 20px system-ui, sans-serif";
@@ -86,7 +75,7 @@ export async function exportChartPng(
     context,
     exportHeight - 23,
     style,
-    Boolean(svg.querySelector(".breach-marker")),
+    Boolean(svg.querySelector("[data-breach-marker]")),
   );
   const png = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, "image/png"),

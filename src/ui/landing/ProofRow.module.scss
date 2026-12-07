@@ -1,0 +1,35 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.proof {
+  @include m.container;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: t.s(2) t.s(7);
+  padding-block: t.s(6);
+  padding-inline: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: t.s(2);
+  }
+
+  svg {
+    color: var(--helper);
+    width: t.s(4);
+    height: t.s(4);
+    flex: none;
+  }
+
+  @include m.mobile {
+    gap: t.s(2) t.s(4);
+    padding-block: t.s(5);
+    font-size: var(--fs-xs);
+  }
+}

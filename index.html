@@ -20,17 +20,14 @@
     <script>
       try {
         const preference = localStorage.getItem("prop-replay-theme");
-        document.documentElement.classList.toggle(
-          "dark",
-          preference === "dark" ||
-            (preference !== "light" &&
-              matchMedia("(prefers-color-scheme: dark)").matches),
-        );
+        document.documentElement.dataset.theme =
+          preference === "light" ||
+          (preference === "system" &&
+            matchMedia("(prefers-color-scheme: light)").matches)
+            ? "light"
+            : "dark";
       } catch {
-        document.documentElement.classList.toggle(
-          "dark",
-          matchMedia("(prefers-color-scheme: dark)").matches,
-        );
+        document.documentElement.dataset.theme = "dark";
       }
     </script>
   </head>

@@ -1,0 +1,35 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.main {
+  margin-block-start: t.s(4);
+}
+
+.heading {
+  display: grid;
+  gap: t.s(4);
+  max-width: 50%;
+
+  h1 {
+    max-width: 12ch;
+    font: 550 clamp(t.s(11), 6vw, t.s(21)) / 1.02 var(--display);
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+
+  p {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  @include m.mobile {
+    max-width: 100%;
+    gap: t.s(3);
+  }
+}
+
+@include m.mobile {
+  .main {
+    margin-block-start: t.s(2);
+  }
+}

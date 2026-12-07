@@ -34,7 +34,7 @@ function copyChartStyles(source: SVGSVGElement, copy: SVGSVGElement) {
       const value = style
         .getPropertyValue(property)
         .replace(/url\(["']?[^#)]*#([^"')]+)["']?\)/g, "url(#$1)");
-      copies[index]!.style.setProperty(property, value);
+      copies[index]!.setAttribute(property, value);
     }
   });
 }
@@ -50,8 +50,7 @@ export async function chartImage(
   copy.removeAttribute("xmlns");
   copy.setAttribute("width", String(width));
   copy.setAttribute("height", String(height));
-  copy.style.width = `${width}px`;
-  copy.style.height = `${height}px`;
+  copy.querySelector("[data-inspection]")?.remove();
   const documentText = new XMLSerializer().serializeToString(copy);
   const url = URL.createObjectURL(
     new Blob([documentText], { type: "image/svg+xml" }),

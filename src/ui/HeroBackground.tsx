@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "./components/button";
 import { useHeroPlayback, type HeroVariant } from "./useHeroPlayback";
-import "./hero.css";
+import styles from "./HeroBackground.module.scss";
 
 type VideoProps = {
   device: HeroVariant;
@@ -51,7 +51,7 @@ function HeroVideo({
     <>
       <video
         ref={video}
-        className="hero-video"
+        className={styles.video}
         data-visible={playing || status === "paused"}
         poster={`${mediaPath}-poster.webp`}
         muted
@@ -86,7 +86,7 @@ function HeroVideo({
         <Button
           type="button"
           variant="ghost"
-          className="hero-motion"
+          className={styles.motion}
           aria-label={label}
           title={label}
           onClick={togglePlayback}
@@ -109,13 +109,10 @@ export function HeroBackground({ children, variant = "home" }: HeroProps) {
   const mediaPath = variant === "pricing" ? "/media/page2" : "/media/hero";
   const [paused, setPaused] = useState(false);
   return (
-    <div
-      ref={hero}
-      className={`media-hero ${variant === "pricing" ? "pricing-hero" : "homepage-hero"}`}
-    >
+    <div ref={hero} className={styles[variant]} data-paused={paused}>
       <img
         key={mediaPath}
-        className="hero-poster"
+        className={styles.poster}
         src={`${mediaPath}-poster.webp`}
         alt=""
         loading="eager"
@@ -134,7 +131,7 @@ export function HeroBackground({ children, variant = "home" }: HeroProps) {
           onPauseChange={setPaused}
         />
       )}
-      <div className="page-width hero-content">{children}</div>
+      <div className={styles.content}>{children}</div>
     </div>
   );
 }

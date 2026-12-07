@@ -1,0 +1,76 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.summary {
+  display: grid;
+  gap: t.s(6);
+}
+
+.outcome {
+  display: flex;
+  align-items: baseline;
+  gap: t.s(3);
+  letter-spacing: -0.035em;
+  font-family: var(--display);
+  font-weight: 550;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  scroll-margin-block-start: t.s(3);
+
+  svg {
+    align-self: flex-start;
+    margin-block-start: t.s(1);
+    flex: none;
+    width: t.s(6);
+    height: t.s(6);
+    color: var(--accent);
+  }
+}
+.summary[data-outcome="safe"] .outcome svg {
+  color: var(--safe);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: t.s(2);
+  margin: 0;
+
+  div {
+    border-radius: var(--r-sm);
+    border: var(--hairline) solid var(--line);
+    background: var(--page);
+    min-width: 0;
+    padding: t.s(4);
+    display: grid;
+    align-content: space-between;
+    gap: t.s(2);
+  }
+  dt {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--fs-md);
+    font-weight: 550;
+    letter-spacing: -0.04em;
+  }
+}
+.summary[data-outcome="breach"] .stats div:last-child dd {
+  color: var(--accent);
+}
+
+@include m.mobile {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .stats div {
+    padding: t.s(3) t.s(4);
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .stats dd {
+    text-align: end;
+  }
+}

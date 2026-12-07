@@ -1,0 +1,53 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.section,
+.detail {
+  @include m.container;
+  padding-block-start: var(--section);
+}
+
+.detail {
+  padding-block: t.s(12) var(--section);
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: t.s(3);
+  align-items: baseline;
+  margin-block-end: t.s(9);
+
+  h2 {
+    font: 550 var(--type-section) / 1.08 var(--display);
+    letter-spacing: -0.045em;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: t.s(1);
+    min-height: t.s(11);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+  svg {
+    width: t.s(4);
+    height: t.s(4);
+  }
+}
+
+@include m.mobile {
+  .heading {
+    flex-wrap: wrap;
+    margin-block-end: t.s(5);
+  }
+  .detail {
+    padding-block-start: t.s(6);
+  }
+}

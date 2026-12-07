@@ -1,0 +1,67 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.footer {
+  border-top: var(--hairline) solid var(--line);
+  background-color: var(--surface);
+}
+
+.inner {
+  @include m.container;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: t.s(6);
+  padding-block: t.s(10);
+}
+
+.identity {
+  display: grid;
+  justify-items: start;
+  gap: t.s(3);
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: t.s(2);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  p svg {
+    width: t.s(4);
+    height: t.s(4);
+  }
+}
+
+.links {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 0 t.s(5);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: t.s(11);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+}
+
+.disclaimer {
+  grid-column: 1 / -1;
+  color: var(--helper);
+  font-size: var(--fs-xs);
+}
+
+@include m.mobile {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: t.s(4);
+    padding-block: t.s(8);
+  }
+}

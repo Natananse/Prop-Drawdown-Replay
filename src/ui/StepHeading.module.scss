@@ -1,0 +1,35 @@
+@use "../styles/tokens" as t;
+
+.heading {
+  margin: 0 0 t.s(6);
+  display: flex;
+  align-items: center;
+  gap: t.s(3);
+  font-family: var(--display);
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.number {
+  display: inline-grid;
+  place-items: center;
+  width: t.s(8);
+  height: t.s(8);
+  flex: none;
+  border-radius: var(--pill);
+  border: var(--hairline) solid var(--line-strong);
+  font: 550 var(--fs-xs)/1 var(--mono);
+  color: var(--muted);
+  letter-spacing: normal;
+}
+
+.accessible {
+  position: absolute;
+  width: var(--hairline);
+  height: var(--hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
