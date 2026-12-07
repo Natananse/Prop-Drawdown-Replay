@@ -13,7 +13,7 @@ function readTheme(): Theme {
   return "system";
 }
 
-export function Header() {
+export function Header({ currentPage }: { currentPage?: "pricing" }) {
   const [theme, setTheme] = useState<Theme>(readTheme);
   useEffect(() => {
     const preference = matchMedia("(prefers-color-scheme: dark)");
@@ -44,16 +44,26 @@ export function Header() {
   return (
     <header className="app-header">
       <div className="page-width header-inner">
-        <div className="brand">
+        <a className="brand" href="/" aria-label="Prop Replay home">
           <span className="brand-mark">
             <TrendingUp aria-hidden="true" size={23} strokeWidth={2.6} />
           </span>
           Prop Replay
-        </div>
+        </a>
         <div className="header-actions">
-          <span className="privacy">
+          <a
+            className="header-pricing"
+            href="/pricing/"
+            aria-current={currentPage === "pricing" ? "page" : undefined}
+          >
+            Pricing
+          </a>
+          <span className="privacy" title="Your data stays on this device.">
             <LockKeyhole size={15} aria-hidden="true" />
-            Your data stays on this device.
+            <span className="privacy-long">
+              Your data stays on this device.
+            </span>
+            <span className="privacy-short">On-device</span>
           </span>
           <Button
             variant="ghost"

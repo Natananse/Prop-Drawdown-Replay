@@ -5,12 +5,19 @@ import { useHeroPlayback, type HeroVariant } from "./useHeroPlayback";
 import "./hero.css";
 
 type VideoProps = {
-  variant: HeroVariant;
+  device: HeroVariant;
+  mediaPath: string;
   active: boolean;
   paused: boolean;
   onPauseChange: (paused: boolean) => void;
 };
-function HeroVideo({ variant, active, paused, onPauseChange }: VideoProps) {
+function HeroVideo({
+  device,
+  mediaPath,
+  active,
+  paused,
+  onPauseChange,
+}: VideoProps) {
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<
     "loading" | "ready" | "playing" | "paused" | "failed"
@@ -46,7 +53,7 @@ function HeroVideo({ variant, active, paused, onPauseChange }: VideoProps) {
         ref={video}
         className="hero-video"
         data-visible={playing || status === "paused"}
-        poster="/media/hero-poster.webp"
+        poster={`${mediaPath}-poster.webp`}
         muted
         loop
         playsInline
@@ -66,13 +73,11 @@ function HeroVideo({ variant, active, paused, onPauseChange }: VideoProps) {
           if (event.target === event.currentTarget) setStatus("failed");
         }}
       >
-        {variant === "desktop" && (
-          <source src="/media/hero.webm" type="video/webm" />
+        {device === "desktop" && (
+          <source src={`${mediaPath}.webm`} type="video/webm" />
         )}
         <source
-          src={
-            variant === "mobile" ? "/media/hero-mobile.mp4" : "/media/hero.mp4"
-          }
+          src={`${mediaPath}${device === "mobile" ? "-mobile" : ""}.mp4`}
           type="video/mp4"
           onError={() => setStatus("failed")}
         />
@@ -98,14 +103,20 @@ function HeroVideo({ variant, active, paused, onPauseChange }: VideoProps) {
   );
 }
 
-export function HeroBackground({ children }: { children: ReactNode }) {
-  const { hero, variant, active } = useHeroPlayback();
+type HeroProps = { children: ReactNode; variant?: "home" | "pricing" };
+export function HeroBackground({ children, variant = "home" }: HeroProps) {
+  const { hero, variant: device, active } = useHeroPlayback();
+  const mediaPath = variant === "pricing" ? "/media/page2" : "/media/hero";
   const [paused, setPaused] = useState(false);
   return (
-    <div ref={hero} className="homepage-hero">
+    <div
+      ref={hero}
+      className={`media-hero ${variant === "pricing" ? "pricing-hero" : "homepage-hero"}`}
+    >
       <img
+        key={mediaPath}
         className="hero-poster"
-        src="/media/hero-poster.webp"
+        src={`${mediaPath}-poster.webp`}
         alt=""
         loading="eager"
         fetchPriority="high"
@@ -113,10 +124,11 @@ export function HeroBackground({ children }: { children: ReactNode }) {
           event.currentTarget.hidden = true;
         }}
       />
-      {variant && (
+      {device && (
         <HeroVideo
-          key={variant}
-          variant={variant}
+          key={`${mediaPath}-${device}`}
+          device={device}
+          mediaPath={mediaPath}
           active={active}
           paused={paused}
           onPauseChange={setPaused}

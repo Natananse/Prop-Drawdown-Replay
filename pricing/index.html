@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="See what the free Prop Replay plan includes and open the replay tool."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="%BASE_URL%media/page2-poster.webp"
+      fetchpriority="high"
+    />
+    <title>Pricing · Prop Replay</title>
+    <script>
+      try {
+        const preference = localStorage.getItem("prop-replay-theme");
+        document.documentElement.classList.toggle(
+          "dark",
+          preference === "dark" ||
+            (preference !== "light" &&
+              matchMedia("(prefers-color-scheme: dark)").matches),
+        );
+      } catch {
+        document.documentElement.classList.toggle(
+          "dark",
+          matchMedia("(prefers-color-scheme: dark)").matches,
+        );
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/pricing.tsx"></script>
+  </body>
+</html>

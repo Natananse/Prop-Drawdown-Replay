@@ -1,4 +1,12 @@
-.homepage-hero {
+.media-hero {
+  --hero-fade-start: 64%;
+  --hero-fade-early: 74%;
+  --hero-fade-mid: 87%;
+  --hero-fade-late: 96%;
+  --hero-overlay-start: rgb(5 18 25 / 0.78);
+  --hero-overlay-middle: rgb(7 21 29 / 0.6);
+  --hero-overlay-end: rgb(7 21 29 / 0.7);
+  --hero-media-filter: saturate(0.78) brightness(0.94);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -10,8 +18,24 @@
     #102b2d 82%
   );
 }
+.pricing-hero {
+  --hero-fade-start: 70%;
+  --hero-fade-early: 78%;
+  --hero-fade-mid: 88%;
+  --hero-fade-late: 97%;
+  --hero-overlay-start: rgb(5 14 21 / 0.85);
+  --hero-overlay-middle: rgb(8 16 25 / 0.7);
+  --hero-overlay-end: rgb(6 14 23 / 0.8);
+  --hero-media-filter: none;
+  background: radial-gradient(
+    ellipse at 78% 36%,
+    #344552 0,
+    #23313c 38%,
+    #15212a 82%
+  );
+}
 .hero-poster,
-.homepage-hero::after,
+.media-hero::after,
 .hero-video {
   position: absolute;
   inset: 0;
@@ -19,13 +43,13 @@
   height: 100%;
   pointer-events: none;
 }
-.homepage-hero::after {
+.media-hero::after {
   content: "";
 }
 .hero-poster {
   z-index: -3;
   object-fit: cover;
-  filter: saturate(0.78) brightness(0.94);
+  filter: var(--hero-media-filter);
 }
 .hero-poster[hidden] {
   display: none;
@@ -35,22 +59,22 @@
   display: block;
   object-fit: cover;
   object-position: center;
-  filter: saturate(0.78) brightness(0.94);
+  filter: var(--hero-media-filter);
   opacity: 0;
   transition: opacity 400ms ease;
 }
 .hero-video[data-visible="true"] {
   opacity: 1;
 }
-.homepage-hero::after {
+.media-hero::after {
   z-index: -1;
   background:
     linear-gradient(
       to bottom,
-      transparent 55%,
-      color-mix(in srgb, var(--page) 6%, transparent) 68%,
-      color-mix(in srgb, var(--page) 40%, transparent) 84%,
-      color-mix(in srgb, var(--page) 88%, transparent) 96%,
+      transparent var(--hero-fade-start),
+      color-mix(in srgb, var(--page) 6%, transparent) var(--hero-fade-early),
+      color-mix(in srgb, var(--page) 40%, transparent) var(--hero-fade-mid),
+      color-mix(in srgb, var(--page) 88%, transparent) var(--hero-fade-late),
       var(--page) 100%
     ),
     radial-gradient(
@@ -60,9 +84,9 @@
     ),
     linear-gradient(
       100deg,
-      rgb(5 18 25 / 0.78),
-      rgb(7 21 29 / 0.6) 70%,
-      rgb(7 21 29 / 0.7)
+      var(--hero-overlay-start),
+      var(--hero-overlay-middle) 70%,
+      var(--hero-overlay-end)
     );
 }
 .hero-content {
@@ -79,7 +103,7 @@
 }
 .hero-content .source-tag {
   order: -1;
-  max-width: min(230px, calc(100% - 176px));
+  max-width: min(230px, calc(100% - 156px));
   color: #d8e8e3;
   background: rgb(19 36 39 / 0.88);
   border-color: rgb(215 235 228 / 0.24);
@@ -100,8 +124,8 @@ button.hero-motion {
   z-index: 1;
   right: max(44px, calc((100% - 1112px) / 2));
   top: 14px;
-  width: 10.25rem;
-  justify-content: flex-start;
+  width: 9rem;
+  justify-content: center;
   min-width: 44px;
   height: 44px;
   padding: 0 12px;
