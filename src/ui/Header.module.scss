@@ -14,6 +14,9 @@
   margin: t.s(5) auto 0;
   padding: t.s(1.5) t.s(3) t.s(1.5) t.s(5);
   border-radius: var(--pill);
+  &[data-page-top] {
+    backdrop-filter: none;
+  }
 }
 .links,
 .actions {

@@ -14,39 +14,18 @@
   width: min(var(--content), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
-@mixin glass-surface {
+@mixin glass-surface($blur: true) {
   background: var(--glass);
   border: var(--hairline) solid var(--line);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(t.s(3));
+  @if $blur {
+    backdrop-filter: blur(t.s(3));
+  }
 }
 @mixin focus-ring {
   outline: var(--focus-width) solid var(--accent);
   outline-offset: t.s(1);
-}
-@mixin glow {
-  background:
-    radial-gradient(
-      ellipse 80% 105% at 50% 155%,
-      transparent 66%,
-      rgb(var(--glow) / 0.08) 69%,
-      rgb(var(--glow) / var(--arc-strength)) 70%,
-      rgb(var(--glow) / 0.14) 71.4%,
-      transparent 83%
-    ),
-    radial-gradient(
-      ellipse 64% 95% at 50% 75%,
-      rgb(var(--glow) / var(--glow-power)),
-      transparent 83%
-    );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 12%,
-    black 81%,
-    transparent
-  );
 }
 @mixin field {
   display: block;

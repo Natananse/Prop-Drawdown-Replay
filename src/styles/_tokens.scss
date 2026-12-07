@@ -26,7 +26,6 @@ $tablet: 56.25rem;
     --headline-ember: linear-gradient(105deg, #ffbb89, #ff8b61 48%, #f57459);
     --glow: 232 85 35;
     --glow-power: 0.23;
-    --arc-strength: 0.34;
     --shadow: 0 #{s(3)} #{s(12)} rgb(0 0 0 / 24%);
     --display: "Instrument Sans", "Inter", sans-serif;
     --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -70,7 +69,6 @@ $tablet: 56.25rem;
     --safe: #246549;
     --headline-ember: linear-gradient(110deg, #a23e1d, #b34225 52%, #9e2e25);
     --glow-power: 0.13;
-    --arc-strength: 0.24;
     --shadow: 0 #{s(4)} #{s(14)} rgb(65 45 34 / 8%);
   }
 

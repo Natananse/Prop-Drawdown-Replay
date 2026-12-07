@@ -1,0 +1,102 @@
+@use "../../styles/tokens" as t;
+
+.layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --atmosphere-play: paused;
+  --cinder: color-mix(in srgb, rgb(var(--glow)) 22%, #b33230);
+  background: radial-gradient(ellipse at 50% 78%, rgb(var(--glow) / 0.09), transparent 64%);
+
+  [data-running="true"] & { --atmosphere-play: running; }
+}
+
+.ember, .cinder {
+  position: absolute;
+  border-radius: 50%;
+}
+.ember {
+  inset: 13% 47% 3% -8%;
+  background: radial-gradient(ellipse closest-side,
+    rgb(var(--glow) / var(--glow-power)), rgb(var(--glow) / 0.11) 45%, transparent);
+}
+.cinder {
+  inset: 20% -7% 0 48%;
+  background: radial-gradient(ellipse closest-side,
+    color-mix(in srgb, var(--cinder) 24%, transparent),
+    color-mix(in srgb, var(--cinder) 9%, transparent) 54%, transparent);
+}
+
+// The grazed edges of two soft light bands leave the middle open for the type.
+.ember::after, .cinder::after {
+  content: "";
+  position: absolute;
+  inset: 12% 0 3%;
+  background: radial-gradient(ellipse 88% 78% at 45% 0%,
+    transparent 70%, rgb(var(--glow) / 0.035) 85%,
+    rgb(var(--glow) / 0.16) 96%, rgb(var(--glow) / 0.26) 99%,
+    rgb(var(--glow) / 0.08) 102%, transparent 120%);
+  mask-image: radial-gradient(ellipse closest-side, black 28%, transparent);
+}
+.ember::after { transform: rotate(-13deg); }
+.cinder::after { transform: scaleX(-1) rotate(-17deg); }
+
+.floor {
+  position: absolute;
+  inset: 53% 0 0;
+  overflow: hidden;
+  perspective: t.s(53);
+  mask-image: radial-gradient(ellipse 74% 57% at 50% 57%,
+    black 32%, rgb(0 0 0 / 76%) 64%, transparent);
+}
+.plane {
+  position: absolute;
+  inset: -30% -12% 0;
+  transform: rotateX(64deg);
+  overflow: hidden;
+}
+.grid {
+  --cell: clamp(#{t.s(8)}, 5vw, #{t.s(18)});
+  --wire: color-mix(in srgb, var(--accent) 39%, transparent);
+  position: absolute;
+  inset: calc(-1 * var(--cell)) 0 0;
+  opacity: 0.65;
+  background-image:
+    linear-gradient(to right, var(--wire) var(--hairline), transparent var(--hairline)),
+    linear-gradient(to bottom, var(--wire) var(--hairline), transparent var(--hairline));
+  background-size: var(--cell) var(--cell);
+}
+.veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--page), transparent 17%, transparent 85%, var(--page)),
+    radial-gradient(ellipse at 50% 56%, transparent 48%, color-mix(in srgb, var(--page) 60%, transparent)),
+    linear-gradient(to bottom, color-mix(in srgb, var(--page) 13%, transparent), transparent 65%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ember {
+    animation: emberDrift 23s -5s ease-in-out infinite;
+    animation-play-state: var(--atmosphere-play);
+  }
+  .cinder {
+    animation: cinderDrift 29s -17s ease-in-out infinite;
+    animation-play-state: var(--atmosphere-play);
+  }
+  .grid {
+    animation: floorDrift 48s linear infinite;
+    animation-play-state: var(--atmosphere-play);
+  }
+}
+@keyframes emberDrift {
+  0%, 100% { transform: translate(-7%, 2%) scale(0.95); opacity: 0.80; }
+  50% { transform: translate(8%, -6%) scale(1.06); opacity: 1; }
+}
+@keyframes cinderDrift {
+  0%, 100% { transform: translate(7%, -6%) scale(1.05); opacity: 1; }
+  50% { transform: translate(-7%, 5%) scale(0.95); opacity: 0.75; }
+}
+@keyframes floorDrift {
+  to { transform: translateY(var(--cell)); }
+}

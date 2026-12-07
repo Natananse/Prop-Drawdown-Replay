@@ -1,0 +1,9 @@
+.canvas {
+  --mote-ivory: color-mix(in srgb, white 92%, rgb(var(--glow)));
+  --mote-copper: color-mix(in srgb, white 36%, rgb(var(--glow)));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

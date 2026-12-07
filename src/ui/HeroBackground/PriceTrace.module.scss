@@ -1,0 +1,94 @@
+@use "../../styles/tokens" as t;
+
+.chart {
+  position: absolute;
+  inset: auto 4% t.s(5);
+  width: 92%;
+  height: clamp(#{t.s(12)}, 5vw, #{t.s(20)});
+  color: var(--accent);
+  opacity: 0.24;
+  overflow: visible;
+}
+.ink {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+// One-pixel core with a feathered edge; both strokes reuse the same path.
+.line {
+  stroke-width: var(--trace-weight, 2.5);
+}
+.halo {
+  --trace-weight: 7;
+  opacity: 0.18;
+}
+.tip {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: var(--hairline);
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink {
+    animation: draw 13s linear infinite;
+    animation-play-state: var(--atmosphere-play);
+  }
+  .tip {
+    animation: pulse 13s ease-in-out infinite;
+    animation-play-state: var(--atmosphere-play);
+  }
+}
+@keyframes draw {
+  0% {
+    // Sample the paint-only reveal at about 30 updates per second.
+    animation-timing-function: steps(240, end);
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  62%,
+  79% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  0%,
+  61% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  65% {
+    opacity: 0.95;
+    transform: scale(1.45);
+  }
+  71%,
+  79% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart {
+    display: none;
+  }
+}

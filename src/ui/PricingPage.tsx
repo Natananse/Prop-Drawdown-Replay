@@ -1,5 +1,5 @@
 import { Header } from "./Header";
-import { HeroBackground } from "./HeroBackground";
+import { PricingBackground } from "./PricingBackground";
 import { Footer } from "./landing/Footer";
 import { PricingPlans } from "./landing/PricingPlans";
 import styles from "./PricingPage.module.scss";
@@ -9,12 +9,12 @@ export function PricingPage() {
     <>
       <Header currentPage="pricing" />
       <main className={styles.main} id="main-content" tabIndex={-1}>
-        <HeroBackground variant="pricing">
+        <PricingBackground>
           <div className={styles.heading}>
             <h1>Plans and pricing</h1>
             <p>Replay your account history for free.</p>
           </div>
-        </HeroBackground>
+        </PricingBackground>
         <PricingPlans dedicated />
       </main>
       <Footer />

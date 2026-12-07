@@ -1,0 +1,29 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+button.motion {
+  position: absolute;
+  inset-inline-end: max(var(--gutter), calc((100% - var(--content)) / 2));
+  inset-block-end: t.s(3);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  svg {
+    width: t.s(3);
+    height: t.s(3);
+  }
+  @include m.mobile {
+    inset-block-end: t.s(2);
+  }
+}

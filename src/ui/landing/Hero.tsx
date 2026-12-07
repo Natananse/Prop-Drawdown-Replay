@@ -1,6 +1,6 @@
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "../components/button";
-import { HeroBackground } from "../HeroBackground";
+import { HeroBackground } from "../HeroBackground/HeroBackground";
 import styles from "./Hero.module.scss";
 
 export function Hero({ onExample }: { onExample: () => void }) {

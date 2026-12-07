@@ -2,7 +2,8 @@
 @use "../../styles/mixins" as m;
 
 .window {
-  @include m.glass-surface;
+  // The hero already fades to the solid page beneath this glass card.
+  @include m.glass-surface($blur: false);
   position: relative;
   isolation: isolate;
   width: min(calc(100% - t.s(10)), t.s(228));
