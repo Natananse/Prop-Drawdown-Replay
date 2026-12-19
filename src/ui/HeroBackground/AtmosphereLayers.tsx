@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import styles from "./AtmosphereLayers.module.scss";
+import floor from "./EmberGrid.module.scss";
 import trace from "./PriceTrace.module.scss";
 
 // Keep both endpoints inside the veil. Only the skyline changes each cycle.
@@ -52,9 +53,9 @@ export function AtmosphereLayers({
     <div className={styles.layers} aria-hidden="true">
       <div className={styles.ember} data-atmosphere="ember" />
       <div className={styles.cinder} data-atmosphere="cinder" />
-      <div className={styles.floor}>
-        <div className={styles.plane}>
-          <div className={styles.grid} data-atmosphere="grid" />
+      <div className={floor.floor}>
+        <div className={floor.plane}>
+          <div className={floor.grid} data-atmosphere="grid" />
         </div>
       </div>
       {motionAllowed && <PriceTrace />}

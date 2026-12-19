@@ -26,6 +26,9 @@
     font-size: clamp(var(--fs-base), 1.45vw, var(--fs-md));
     color: var(--muted);
     text-wrap: balance;
+    :global([data-theme="light"]) & {
+      color: color-mix(in srgb, var(--muted) 80%, var(--ink));
+    }
   }
 }
 .badge {
