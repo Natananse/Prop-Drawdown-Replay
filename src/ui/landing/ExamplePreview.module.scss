@@ -2,50 +2,162 @@
 @use "../../styles/mixins" as m;
 
 .window {
-  // The hero already fades to the solid page beneath this glass card.
-  @include m.glass-surface($blur: false);
+  @include m.container;
   position: relative;
-  isolation: isolate;
-  width: min(calc(100% - t.s(10)), t.s(228));
-  margin-inline: auto;
-  text-align: left;
+  background: var(--surface);
+  border: var(--hairline) solid var(--line);
   border-radius: var(--r-lg);
-  box-shadow:
-    var(--shadow),
-    0 t.s(6) t.s(18) var(--accent-wash);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
+
 .bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: t.s(3);
-  min-height: t.s(13);
-  padding: t.s(2) t.s(6);
+  gap: t.s(5);
+  padding: t.s(2.5) t.s(7);
   border-bottom: var(--hairline) solid var(--line);
+
   h2 {
     display: flex;
     align-items: center;
-    gap: t.s(2);
-    margin: 0;
-    font: 600 var(--fs-sm) var(--body);
+    gap: t.s(3);
+    font: 600 var(--fs-base) var(--body);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
   }
-  svg {
-    color: var(--muted);
-  }
-  > span {
-    color: var(--helper);
-    font-size: var(--fs-xs);
+
+  h2 svg {
+    color: var(--accent);
   }
 }
+
+.dates {
+  padding-inline-start: t.s(5);
+  border-inline-start: var(--hairline) solid var(--line);
+  color: var(--helper);
+  font: 500 var(--fs-xs) / 1.5 var(--mono);
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: t.s(3);
+  min-width: 0;
+}
+
+.play,
+.speed {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--target);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink);
+  flex: none;
+  padding: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: t.s(1.5) 0;
+    border-radius: t.s(2);
+    border: var(--hairline) solid var(--line);
+    background: var(--raised);
+  }
+
+  &:hover::before {
+    border-color: var(--line-strong);
+  }
+}
+
+.play {
+  width: var(--target);
+  margin-right: t.s(-1.5);
+  color: var(--accent);
+
+  &::before {
+    inset-inline: t.s(1.5);
+    border-radius: var(--pill);
+    background: var(--accent-wash);
+    border-color: transparent;
+  }
+
+  &:hover::before {
+    border-color: var(--accent);
+  }
+
+  svg {
+    position: relative;
+  }
+}
+
+.speed {
+  isolation: isolate;
+  width: t.s(15);
+  font: 500 var(--fs-xs) var(--mono);
+  gap: t.s(0.75);
+
+  &::before {
+    z-index: -1;
+  }
+
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+  }
+
+  &:has(:focus-visible) {
+    @include m.focus-ring;
+  }
+}
+
+@mixin thumb {
+  appearance: none;
+  width: t.s(3);
+  height: t.s(3);
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.seek {
+  appearance: none;
+  min-width: 0;
+  width: clamp(t.s(24), 16vw, t.s(52));
+  height: var(--target);
+  margin: 0;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left center no-repeat,
+    linear-gradient(var(--line), var(--line)) left center no-repeat;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    @include thumb;
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+}
+
 .workspace {
   display: grid;
-  grid-template-columns: minmax(t.s(45), 0.38fr) minmax(0, 1fr);
+  grid-template-columns: clamp(t.s(60), 26%, t.s(79)) minmax(0, 1fr);
 }
+
 .plot {
   min-width: 0;
-  padding: t.s(5) t.s(6) t.s(4);
+  padding: t.s(6) t.s(7) t.s(5);
 }
+
 .plotTitle {
   display: flex;
   align-items: center;
@@ -53,18 +165,45 @@
   flex-wrap: wrap;
   gap: t.s(2);
   margin-bottom: t.s(4);
+
   h3 {
-    font: 600 var(--fs-sm) var(--body);
-    margin: 0;
+    font: 550 var(--fs-sm) var(--body);
+    letter-spacing: -0.01em;
   }
 }
-@include m.mobile {
-  .window {
-    width: calc(100% - t.s(8));
-  }
+
+@include m.tablet {
   .bar {
+    padding-inline: t.s(5);
+  }
+  .plot {
     padding-inline: t.s(4);
-    min-height: t.s(12);
+  }
+  .dates {
+    display: none;
+  }
+}
+
+@include m.mobile {
+  .bar {
+    padding: t.s(1.5) t.s(4);
+    gap: t.s(2);
+    h2 {
+      font-size: var(--fs-sm);
+      gap: t.s(2);
+    }
+  }
+  .transport {
+    gap: t.s(2);
+  }
+  .play {
+    margin-right: 0;
+  }
+  .speed {
+    width: t.s(13);
+  }
+  .seek {
+    width: 22vw;
   }
   .workspace {
     grid-template-columns: minmax(0, 1fr);
@@ -75,5 +214,26 @@
   }
   .plotTitle {
     margin-bottom: t.s(2);
+
+    h3 {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 25rem) {
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    row-gap: 0;
+  }
+  .transport {
+    display: contents;
+  }
+  .seek {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    height: t.s(8);
   }
 }
