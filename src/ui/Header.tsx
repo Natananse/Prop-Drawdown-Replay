@@ -5,15 +5,6 @@ import { Brand } from "./components/Brand";
 import { Button } from "./components/button";
 import styles from "./Header.module.scss";
 
-function trackHomeScroll(header: HTMLElement | null) {
-  if (!header) return;
-  const update = () =>
-    header.toggleAttribute("data-page-top", window.scrollY <= 0);
-  update();
-  window.addEventListener("scroll", update, { passive: true });
-  return () => window.removeEventListener("scroll", update);
-}
-
 export function Header({ currentPage }: { currentPage?: "pricing" }) {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
@@ -50,10 +41,7 @@ export function Header({ currentPage }: { currentPage?: "pricing" }) {
   }
   const prefix = currentPage ? "/" : "";
   return (
-    <header
-      className={styles.header}
-      ref={currentPage ? undefined : trackHomeScroll}
-    >
+    <header className={styles.header}>
       <a className={styles.skip} href="#main-content">
         Skip to content
       </a>
@@ -85,8 +73,8 @@ export function Header({ currentPage }: { currentPage?: "pricing" }) {
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <div className={styles.links} id="primary-navigation" data-open={open}>
-          <a href={prefix + "#tool"} onClick={selectLink}>
-            Tool
+          <a href={prefix + "#example"} onClick={selectLink}>
+            Example replay
           </a>
           <a href={prefix + "#how-it-works"} onClick={selectLink}>
             How it works
@@ -98,13 +86,16 @@ export function Header({ currentPage }: { currentPage?: "pricing" }) {
           >
             Pricing
           </a>
+          <a href={prefix + "#faq"} onClick={selectLink}>
+            FAQ
+          </a>
         </div>
       </nav>
       <div className={styles.actions}>
         <ThemePicker />
         <Button asChild size="sm">
           <a href={prefix + "#tool"}>
-            Try free <ArrowUpRight aria-hidden="true" />
+            Launch tool <ArrowUpRight aria-hidden="true" />
           </a>
         </Button>
       </div>
