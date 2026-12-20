@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
-import { Button } from "../components/button";
+import { Pause, Play, TrendingDown, TrendingUp } from "lucide-react";
 import { AtmosphereCanvas } from "./AtmosphereCanvas";
 import { AtmosphereLayers } from "./AtmosphereLayers";
 import styles from "./HeroBackground.module.scss";
 
 export function HeroBackground({ children }: { children: ReactNode }) {
   const hero = useRef<HTMLDivElement>(null);
+  const [market, setMarket] = useState<"bull" | "bear">("bull");
   const [paused, setPaused] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [visible, setVisible] = useState(false);
   const running = motionAllowed && visible && !paused;
+  const motionLabel = paused ? "Play background" : "Pause background";
 
   useEffect(() => {
     const element = hero.current;
@@ -36,22 +37,57 @@ export function HeroBackground({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={hero} className={styles.hero} data-running={running}>
-      <div className={styles.scene} aria-hidden="true">
-        <AtmosphereLayers motionAllowed={motionAllowed} />
-        {motionAllowed && <AtmosphereCanvas hero={hero} running={running} />}
+    <div
+      ref={hero}
+      className={styles.hero}
+      data-market={market}
+      data-running={running}
+    >
+      <div className={styles.content}>
+        {children}
+        <div className={styles.visual}>
+          <AtmosphereLayers />
+          <div className={styles.controls}>
+            <div
+              role="group"
+              aria-label="Choose artwork"
+              className={styles.switcher}
+            >
+              <button
+                type="button"
+                aria-pressed={market === "bull"}
+                onClick={() => setMarket("bull")}
+              >
+                <TrendingUp aria-hidden="true" /> Bull
+              </button>
+              <button
+                type="button"
+                aria-pressed={market === "bear"}
+                onClick={() => setMarket("bear")}
+              >
+                <TrendingDown aria-hidden="true" /> Bear
+              </button>
+            </div>
+            {motionAllowed && (
+              <button
+                type="button"
+                className={styles.motion}
+                title={motionLabel}
+                aria-label={motionLabel}
+                onClick={() => setPaused((value) => !value)}
+              >
+                {paused ? (
+                  <Play aria-hidden="true" />
+                ) : (
+                  <Pause aria-hidden="true" />
+                )}
+              </button>
+            )}
+          </div>
+        </div>
       </div>
-      {children}
       {motionAllowed && (
-        <Button
-          type="button"
-          variant="ghost"
-          className={styles.motion}
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-          {paused ? "Play background" : "Pause background"}
-        </Button>
+        <AtmosphereCanvas key={market} hero={hero} running={running} />
       )}
     </div>
   );

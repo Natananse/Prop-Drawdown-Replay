@@ -1,120 +1,88 @@
+@use "../../styles/tokens" as t;
+
 .layers {
   position: absolute;
-  inset: 0;
   pointer-events: none;
-  --atmosphere-play: paused;
-  --cinder: color-mix(in srgb, rgb(var(--glow)) 22%, #b33230);
-  background: radial-gradient(
-    ellipse at 50% 78%,
-    rgb(var(--glow) / 0.09),
-    transparent 64%
-  );
-
-  [data-running="true"] & {
-    --atmosphere-play: running;
+  top: 49%;
+  left: 0;
+  width: 122%;
+  aspect-ratio: 1.5;
+  transform: translateY(-50%);
+  mix-blend-mode: screen;
+  :global([data-theme="light"]) & {
+    mix-blend-mode: multiply;
   }
 }
-
-.ember,
-.cinder {
+.grid,
+.candles {
   position: absolute;
-  border-radius: 50%;
+  mask-image: radial-gradient(ellipse, black 34%, transparent 71%);
 }
-.ember {
-  inset: 13% 47% 3% -8%;
-  background: radial-gradient(
-    ellipse closest-side,
-    rgb(var(--glow) / var(--glow-power)),
-    rgb(var(--glow) / 0.11) 45%,
-    transparent
-  );
+.grid {
+  inset: -26% -26% -23% -50%;
+  --wire: color-mix(in srgb, var(--accent) 8%, transparent);
+  background-image:
+    linear-gradient(90deg, var(--wire) 1px, transparent 1px),
+    linear-gradient(var(--wire) 1px, transparent 1px);
+  background-size: t.s(15) t.s(15);
 }
-.cinder {
-  inset: 20% -7% 0 48%;
-  background: radial-gradient(
-    ellipse closest-side,
-    color-mix(in srgb, var(--cinder) 24%, transparent),
-    color-mix(in srgb, var(--cinder) 9%, transparent) 54%,
-    transparent
-  );
+.candles {
+  top: 0;
+  left: -40%;
+  width: 154%;
+  max-width: none;
+  color: var(--accent);
+  opacity: 0.11;
+  overflow: visible;
 }
-
-// The grazed edges of two soft light bands leave the middle open for the type.
-.ember::after,
-.cinder::after {
-  content: "";
+.bull,
+.bear {
   position: absolute;
-  inset: 12% 0 3%;
-  background: radial-gradient(
-    ellipse 88% 78% at 45% 0%,
-    transparent 70%,
-    rgb(var(--glow) / 0.035) 85%,
-    rgb(var(--glow) / 0.16) 96%,
-    rgb(var(--glow) / 0.26) 99%,
-    rgb(var(--glow) / 0.08) 102%,
-    transparent 120%
-  );
-  mask-image: radial-gradient(ellipse closest-side, black 28%, transparent);
-}
-.ember::after {
-  transform: rotate(-13deg);
-}
-.cinder::after {
-  transform: scaleX(-1) rotate(-17deg);
-}
-
-.veil {
-  position: absolute;
-  z-index: 2;
   inset: 0;
-  background:
-    linear-gradient(
-      to bottom,
-      var(--page),
-      transparent 17%,
-      transparent 85%,
-      var(--page)
-    ),
-    radial-gradient(
-      ellipse at 50% 56%,
-      transparent 48%,
-      color-mix(in srgb, var(--page) 60%, transparent)
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--page) 13%, transparent),
-      transparent 65%
-    );
+  height: 100%;
+  width: 100%;
+  mix-blend-mode: screen;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 2% 73%, transparent 99%),
+    linear-gradient(transparent, #000 3.5% 89%, transparent),
+    radial-gradient(ellipse 24% 12% at 50% -5%, transparent 42%, #000);
+  mask-composite: intersect;
+  :global([data-theme="light"]) & {
+    filter: invert(1) hue-rotate(180deg) saturate(0.9);
+    mix-blend-mode: multiply;
+  }
+}
+.bear,
+[data-market="bear"] .bull {
+  opacity: 0;
+}
+[data-market="bear"] .bear {
+  opacity: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ember {
-    animation: emberDrift 23s -5s ease-in-out infinite;
-    animation-play-state: var(--atmosphere-play);
+  .bear,
+  .bull {
+    transition: opacity 450ms ease;
   }
-  .cinder {
-    animation: cinderDrift 29s -17s ease-in-out infinite;
-    animation-play-state: var(--atmosphere-play);
-  }
-}
-@keyframes emberDrift {
-  0%,
-  100% {
-    transform: translate(-7%, 2%) scale(0.95);
-    opacity: 0.8;
-  }
-  50% {
-    transform: translate(8%, -6%) scale(1.06);
-    opacity: 1;
+  .candles {
+    animation: drift 14s alternate ease-in-out infinite paused;
+    [data-running="true"] & {
+      animation-play-state: running;
+    }
   }
 }
-@keyframes cinderDrift {
-  0%,
-  100% {
-    transform: translate(7%, -6%) scale(1.05);
-    opacity: 1;
+@keyframes drift {
+  to {
+    transform: translate(2%, -3%);
+    opacity: 0.18;
   }
-  50% {
-    transform: translate(-7%, 5%) scale(0.95);
-    opacity: 0.75;
+}
+
+@media (max-width: 49rem) {
+  .layers {
+    width: 106%;
+    left: -3%;
+    top: 0;
+    transform: none;
   }
 }

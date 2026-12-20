@@ -1,15 +1,7 @@
-const particles = 48;
-const mobileParticles = 20;
+const particles = 110;
+const mobileParticles = 45;
 const cursorRadius = 300;
 const turn = Math.PI * 2;
-
-// Keep drifting highlights at the sides and above/below the centered hero copy.
-function particleGain(x: number, y: number, width: number, height: number) {
-  const dx = Math.abs(x - width / 2) - Math.min(width * 0.47, 460);
-  const dy = Math.abs(y - height * 0.47) - height * 0.28;
-  const edge = Math.max(0, Math.min(1, Math.max(dx, dy) / 64));
-  return 0.12 + 0.88 * edge * edge * (3 - 2 * edge);
-}
 
 function softDot(context: CanvasRenderingContext2D, color: string) {
   const paint = context.createRadialGradient(0, 0, 0, 0, 0, 1);
@@ -24,25 +16,25 @@ export function createParticleField(
   context: CanvasRenderingContext2D,
 ) {
   const palette = getComputedStyle(canvas);
-  const ivory = softDot(
+  const light = softDot(
     context,
-    palette.getPropertyValue("--mote-ivory").trim(),
+    palette.getPropertyValue("--mote-light").trim(),
   );
-  const copper = softDot(
+  const accent = softDot(
     context,
-    palette.getPropertyValue("--mote-copper").trim(),
+    palette.getPropertyValue("--mote-accent").trim(),
   );
   const glow = context.createRadialGradient(0, 0, 0, 0, 0, cursorRadius);
-  glow.addColorStop(0, palette.getPropertyValue("--mote-copper").trim());
+  glow.addColorStop(0, palette.getPropertyValue("--mote-accent").trim());
   glow.addColorStop(1, "transparent");
   const motes = Array.from({ length: particles }, (_, i) => ({
     x: Math.random(),
     y: Math.random(),
-    radius: (1 + Math.random() * 1.5) / 2,
-    alpha: 0.15 + Math.random() * 0.35,
-    speed: 3 + Math.random() * 5,
+    radius: 0.6 + Math.random() * 1,
+    alpha: 0.22 + Math.random() * 0.46,
+    speed: 5 + Math.random() * 12,
     phase: Math.random() * turn,
-    paint: i % 6 === 0 ? copper : ivory,
+    paint: i % 5 === 0 ? light : accent,
   }));
   let width = 0,
     height = 0,
@@ -99,7 +91,7 @@ export function createParticleField(
       const radius = mote.radius * scale;
       context.setTransform(radius, 0, 0, radius, px * scale, py * scale);
       context.fillStyle = mote.paint;
-      context.globalAlpha = mote.alpha * particleGain(px, py, width, height);
+      context.globalAlpha = mote.alpha;
       context.fillRect(-1, -1, 2, 2);
     }
   }

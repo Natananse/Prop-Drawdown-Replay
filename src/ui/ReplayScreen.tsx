@@ -3,7 +3,6 @@ import { Header } from "./Header";
 import { ReplayTool } from "./ReplayTool";
 import { Hero } from "./landing/Hero";
 import { ExamplePreview } from "./landing/ExamplePreview";
-import { ProofRow } from "./landing/ProofRow";
 import { HowItWorks } from "./landing/HowItWorks";
 import { PricingPlans } from "./landing/PricingPlans";
 import { Faq } from "./landing/Faq";
@@ -53,7 +52,6 @@ export function ReplayScreen() {
       <main id="main-content" tabIndex={-1}>
         <Hero onExample={() => setExampleRequest((request) => request + 1)} />
         <ExamplePreview />
-        <ProofRow />
         <HowItWorks />
         <ReplayTool exampleRequest={exampleRequest} />
         <PricingPlans />

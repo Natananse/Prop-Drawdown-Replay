@@ -1,24 +1,23 @@
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "../components/button";
 import { HeroBackground } from "../HeroBackground/HeroBackground";
+import { ProofRow } from "./ProofRow";
 import styles from "./Hero.module.scss";
 
 export function Hero({ onExample }: { onExample: () => void }) {
   return (
     <HeroBackground>
       <div className={styles.intro}>
-        <span className={styles.badge}>
+        <span className={styles.eyebrow}>
           <span aria-hidden="true" />
-          Free - runs in your browser
+          Prop firm simulator
         </span>
         <h1>
-          See exactly when you
-          <br />
-          hit your <em>loss limit.</em>
+          Replay your <em>drawdown.</em>
         </h1>
         <p>
-          Replay your account history to find the first balance at or below your
-          limit.
+          See when your balance first hit your firm’s loss limit. Upload a CSV
+          or paste your balance history to start.
         </p>
         <div className={styles.actions}>
           <Button asChild size="lg">
@@ -28,9 +27,10 @@ export function Hero({ onExample }: { onExample: () => void }) {
           </Button>
           <Button onClick={onExample} variant="outline" size="lg">
             <Play aria-hidden="true" />
-            Try example data
+            Try example
           </Button>
         </div>
+        <ProofRow />
       </div>
     </HeroBackground>
   );

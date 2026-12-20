@@ -1,9 +1,21 @@
 .canvas {
-  --mote-ivory: color-mix(in srgb, white 92%, rgb(var(--glow)));
-  --mote-copper: color-mix(in srgb, white 36%, rgb(var(--glow)));
+  --mote-light: var(--ink);
+  --mote-accent: var(--highlight);
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+  mask-image: radial-gradient(
+    ellipse 48% 66% at 73% 48%,
+    black 50%,
+    transparent
+  );
+  @media (max-width: 49rem) {
+    mask-image: radial-gradient(
+      ellipse 78% 28% at 50% 78%,
+      black 44%,
+      transparent
+    );
+  }
 }

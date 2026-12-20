@@ -1,17 +1,17 @@
-import { Download, Laptop, UserRoundCheck } from "lucide-react";
+import { LockKeyhole, UserRoundCheck, Zap } from "lucide-react";
 import styles from "./ProofRow.module.scss";
 
 export function ProofRow() {
   return (
     <ul className={styles.proof} aria-label="Replay at a glance">
       <li>
-        <Laptop aria-hidden="true" /> Runs on your device
+        <LockKeyhole aria-hidden="true" /> Runs locally
       </li>
       <li>
-        <UserRoundCheck aria-hidden="true" /> No signup
+        <UserRoundCheck aria-hidden="true" /> No sign-up
       </li>
       <li>
-        <Download aria-hidden="true" /> CSV and PNG exports
+        <Zap aria-hidden="true" /> Free to use
       </li>
     </ul>
   );

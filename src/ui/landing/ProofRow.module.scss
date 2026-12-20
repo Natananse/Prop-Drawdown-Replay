@@ -1,35 +1,37 @@
 @use "../../styles/tokens" as t;
-@use "../../styles/mixins" as m;
 
 .proof {
-  @include m.container;
   display: flex;
-  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: t.s(2) t.s(7);
-  padding-block: t.s(6);
-  padding-inline: 0;
+  gap: t.s(5);
+  margin-top: t.s(6);
+  padding: 0;
   list-style: none;
-  color: var(--muted);
-  font-size: var(--fs-sm);
+  color: var(--helper);
+  font-size: t.s(3.25);
+  letter-spacing: -0.01em;
 
   li {
     display: flex;
     align-items: center;
-    gap: t.s(2);
+    gap: t.s(1.5);
+    white-space: nowrap;
   }
-
   svg {
-    color: var(--helper);
     width: t.s(4);
     height: t.s(4);
-    flex: none;
+    stroke-width: 1.75;
   }
-
-  @include m.mobile {
-    gap: t.s(2) t.s(4);
-    padding-block: t.s(5);
+  @media (max-width: 49rem) {
+    justify-content: center;
+    gap: t.s(3);
+    margin-top: t.s(4.5);
     font-size: var(--fs-xs);
+  }
+  @media (max-width: 23rem) {
+    gap: t.s(3);
+    svg {
+      display: none;
+    }
   }
 }

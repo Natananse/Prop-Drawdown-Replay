@@ -4,26 +4,89 @@
 .hero {
   position: relative;
   isolation: isolate;
+  background-color: var(--page);
+  overflow: clip;
 }
-.scene {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  isolation: isolate;
-  pointer-events: none;
+.content {
+  @include m.container;
+  position: relative;
 }
-button.motion {
+.visual {
   position: absolute;
-  inset-inline-end: max(var(--gutter), calc((100% - var(--content)) / 2));
-  inset-block-end: t.s(3);
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  svg {
-    width: t.s(3);
-    height: t.s(3);
+  inset: 0 0 0 50%;
+}
+.controls {
+  position: absolute;
+  bottom: clamp(t.s(9), 3.6vw, t.s(14));
+  right: 0;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: t.s(2.5);
+  font-size: t.s(3.25);
+  font-weight: 550;
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: t.s(1.5);
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: var(--pill);
+    &:hover {
+      color: var(--ink);
+    }
+    &[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+    }
   }
-  @include m.mobile {
-    inset-block-end: t.s(2);
+  svg {
+    width: t.s(4);
+    height: t.s(4);
+  }
+}
+.switcher,
+.controls .motion {
+  background: color-mix(in srgb, var(--page) 82%, transparent);
+  backdrop-filter: blur(t.s(3));
+  border: var(--hairline) solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: var(--pill);
+}
+.switcher {
+  display: flex;
+  align-items: center;
+  padding: t.s(1);
+  button {
+    padding: t.s(1.5) t.s(3.5);
+    min-height: t.s(8);
+    background: transparent;
+    letter-spacing: -0.01em;
+  }
+}
+.motion {
+  width: t.s(10.5);
+  height: t.s(10.5);
+  svg {
+    fill: currentColor;
+    width: t.s(3.5);
+    height: t.s(3.5);
+  }
+}
+@media (max-width: 49rem) {
+  .visual {
+    position: relative;
+    inset: auto;
+    margin: t.s(7) auto 0;
+    width: min(100%, t.s(125));
+    aspect-ratio: 1.42;
+    box-sizing: content-box;
+    padding-bottom: t.s(20);
+  }
+  .controls {
+    right: auto;
+    bottom: t.s(6);
+    left: 50%;
+    transform: translateX(-50%);
   }
 }
