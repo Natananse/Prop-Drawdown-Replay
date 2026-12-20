@@ -3,44 +3,34 @@
 
 .guide {
   @include m.container;
-  padding-block-start: var(--section);
+  margin-block-start: var(--section);
 }
 
 .title {
-  margin-block-end: t.s(9);
-  font: 550 var(--type-section) / 1.08 var(--display);
-  letter-spacing: -0.045em;
+  margin-block-end: t.s(10);
+  font: 630 var(--type-section) / 1.08 var(--display);
 }
 
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: t.s(4);
   list-style: none;
   padding: 0;
-  margin: 0;
 }
 
 .step {
-  @include m.glass-surface;
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-  row-gap: 0;
-  border-radius: var(--r-lg);
-  padding: clamp(t.s(5), 2.5vw, t.s(8));
+  padding-inline-end: clamp(t.s(5), 4vw, t.s(14));
 
   h3 {
-    margin: t.s(8) 0 t.s(2);
-    color: var(--ink);
+    margin: t.s(5) 0 t.s(2);
     font: 600 var(--fs-lg) / 1.2 var(--display);
     letter-spacing: -0.025em;
   }
 
   p {
-    max-width: 34ch;
+    max-width: 36ch;
     color: var(--muted);
-    font-size: var(--fs-sm);
+    font-size: t.s(3.75);
     line-height: 1.6;
   }
 }
@@ -48,19 +38,28 @@
 .stepTop {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-
+  gap: t.s(4);
+  color: var(--accent);
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: var(--hairline) dashed var(--line-strong);
+  }
   svg {
-    width: t.s(7);
-    height: t.s(7);
-    stroke-width: 1.5;
+    width: t.s(12);
+    height: t.s(12);
+    padding: t.s(2.75);
+    border: var(--hairline) solid
+      color-mix(in srgb, var(--accent) 18%, transparent);
+    background: var(--accent-wash);
+    border-radius: var(--r-sm);
+    stroke-width: 1.6;
   }
 
   span {
+    order: 1;
     color: var(--helper);
-    font: 500 var(--fs-xs) / 1 var(--mono);
-    font-variant-numeric: tabular-nums;
+    font: 500 var(--fs-sm) / 1 var(--mono);
   }
 }
 
@@ -70,13 +69,33 @@
   }
   .steps {
     grid-template-columns: minmax(0, 1fr);
-    gap: t.s(3);
+    gap: t.s(6);
   }
   .step {
-    display: block;
-    grid-row: auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: t.s(4);
+    h3 {
+      margin-top: 0;
+      font-size: var(--fs-md);
+    }
+    p {
+      max-width: none;
+      font-size: var(--fs-sm);
+    }
   }
-  .step h3 {
-    margin-block-start: t.s(4);
+  .stepTop {
+    grid-row: span 2;
+    align-self: start;
+    svg {
+      width: t.s(10);
+      height: t.s(10);
+      padding: t.s(2);
+    }
+    span,
+    &::after {
+      display: none;
+    }
   }
 }

@@ -7,12 +7,12 @@
   grid-template-columns: 0.8fr 1.2fr;
   align-items: start;
   gap: t.s(12);
-  padding-block: var(--section);
+  margin-block: var(--section);
 
   h2 {
     max-width: 13ch;
-    font: 550 var(--type-section) / 1.08 var(--display);
-    letter-spacing: -0.045em;
+    font: 630 var(--type-section) / 1.08 var(--display);
+    letter-spacing: -0.04em;
   }
 }
 
@@ -50,6 +50,10 @@
     color: var(--muted);
   }
 
+  summary:hover,
+  &[open] svg {
+    color: var(--accent);
+  }
   &[open] svg {
     transform: rotate(45deg);
   }
