@@ -18,9 +18,9 @@
 }
 .balance,
 .limit {
-  width: t.s(4);
-  border-top: calc(var(--hairline) * 2) solid var(--ink);
+  width: t.s(5);
+  border-top: calc(var(--hairline) * 2) solid var(--accent);
 }
 .limit {
-  border-top: calc(var(--hairline) * 2) dashed var(--helper);
+  border-top: calc(var(--hairline) * 2) dashed var(--danger);
 }

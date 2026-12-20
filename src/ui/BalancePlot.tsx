@@ -18,12 +18,19 @@ type Props = {
   result: ReplayResult;
   plotRef?: Ref<SVGSVGElement>;
   compact?: boolean;
+  playhead?: number;
 };
 
-export function BalancePlot({ result, plotRef, compact = false }: Props) {
+export function BalancePlot({
+  result,
+  plotRef,
+  compact = false,
+  playhead,
+}: Props) {
   // Both callers guarantee a nonempty result when mounting a plot.
   const frame = useRef<HTMLDivElement>(null);
   const fillId = useId();
+  const clipId = useId();
   const [size, setSize] = useState({ width: 600, height: 320 });
   const [selected, setSelected] = useState<number | null>(null);
   const points = useMemo(() => sampleReplayPoints(result), [result]);
@@ -32,8 +39,11 @@ export function BalancePlot({ result, plotRef, compact = false }: Props) {
     [points, size],
   );
   const { left, right, top, bottom } = layout;
+  const cursor =
+    playhead === undefined ? undefined : layout.positions[playhead];
   const breach =
-    result.firstBreachIndex === null
+    result.firstBreachIndex === null ||
+    (playhead !== undefined && playhead < result.firstBreachIndex)
       ? null
       : result.points[result.firstBreachIndex];
   const currentIndex = Math.min(selected ?? 0, points.length - 1);
@@ -127,7 +137,7 @@ export function BalancePlot({ result, plotRef, compact = false }: Props) {
       aria-valuemax={points.length}
       aria-valuenow={currentIndex + 1}
       aria-valuetext={inspection}
-      aria-description="The shaded area is above the loss limit. Use the arrow keys to move between plotted entries."
+      aria-description="Use the arrow keys to move between plotted entries."
       onKeyDown={inspectKey}
       onFocus={() => setSelected((i) => i ?? 0)}
       onBlur={() => setSelected(null)}
@@ -146,8 +156,16 @@ export function BalancePlot({ result, plotRef, compact = false }: Props) {
             <stop offset="0" className={styles.tintTop} />
             <stop offset="1" className={styles.tintBottom} />
           </linearGradient>
+          {cursor && (
+            <clipPath id={clipId}>
+              <rect
+                className={styles.reveal}
+                width={cursor.x + 1}
+                height={size.height}
+              />
+            </clipPath>
+          )}
         </defs>
-        <path d={layout.safeZone} fill={`url(#${fillId})`} />
         {layout.moneyLabels.map((tick) => (
           <g key={tick.y}>
             <line
@@ -169,18 +187,57 @@ export function BalancePlot({ result, plotRef, compact = false }: Props) {
           </g>
         ))}
         {layout.axisLabels.map((tick) => (
-          <text
-            key={tick.time}
-            className={styles.tick}
-            x={tick.center}
-            y={size.height - 4}
-            textAnchor="middle"
-          >
-            {tick.label}
-          </text>
+          <g key={tick.time}>
+            <line
+              className={styles.grid}
+              x1={layout.x(tick.time)}
+              x2={layout.x(tick.time)}
+              y1={top}
+              y2={bottom}
+            />
+            <text
+              className={styles.tick}
+              x={tick.center}
+              y={size.height - 4}
+              textAnchor="middle"
+            >
+              {tick.label}
+            </text>
+          </g>
         ))}
-        <path className={styles.limit} d={layout.floorLine} />
-        <path className={styles.balance} d={layout.balanceLine} />
+        {cursor && (
+          <g opacity="0.22">
+            <path className={styles.limit} d={layout.floorLine} />
+            <path className={styles.balance} d={layout.balanceLine} />
+          </g>
+        )}
+        <g clipPath={cursor ? `url(#${clipId})` : undefined}>
+          {!layout.oneTime && (
+            <path
+              d={`${layout.balanceLine} V${bottom} H${left} Z`}
+              fill={`url(#${fillId})`}
+            />
+          )}
+          <path className={styles.limit} d={layout.floorLine} />
+          <path className={styles.balance} d={layout.balanceLine} />
+        </g>
+        {cursor && !breach && (
+          <g>
+            <circle
+              className={styles.cursor}
+              cx={cursor.x}
+              cy={cursor.balanceY}
+              r="11"
+              opacity="0.2"
+            />
+            <circle
+              className={styles.dot}
+              cx={cursor.x}
+              cy={cursor.balanceY}
+              r="5"
+            />
+          </g>
+        )}
         {layout.oneTime &&
           layout.positions.map((p, i) => (
             <g key={i}>
@@ -195,6 +252,7 @@ export function BalancePlot({ result, plotRef, compact = false }: Props) {
           ))}
         {breach && (
           <g data-breach-marker="">
+            <circle className={styles.halo} cx={breachX} cy={breachY} r="13" />
             <circle className={styles.marker} cx={breachX} cy={breachY} r="7" />
             <path
               className={styles.cross}

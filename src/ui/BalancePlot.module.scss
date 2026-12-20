@@ -3,9 +3,9 @@
 
 .frame,
 .compact {
-  --chart-balance: var(--ink);
-  --chart-floor: var(--helper);
-  --chart-breach: var(--accent);
+  --chart-balance: var(--accent);
+  --chart-floor: var(--danger);
+  --chart-breach: var(--danger);
   position: relative;
   width: 100%;
   min-width: 0;
@@ -18,7 +18,8 @@
   }
 }
 .compact {
-  height: t.s(49);
+  height: t.s(57);
+  container-type: inline-size;
 }
 
 .surface {
@@ -34,18 +35,20 @@
 }
 .tick {
   fill: var(--helper);
+  font-family: var(--mono);
 }
 .grid {
   stroke: var(--line);
   stroke-width: 1;
+  stroke-dasharray: 3 4;
 }
 .tintTop {
-  stop-color: var(--ink);
-  stop-opacity: 0.015;
+  stop-color: var(--chart-balance);
+  stop-opacity: 0.21;
 }
 .tintBottom {
-  stop-color: var(--ink);
-  stop-opacity: 0.085;
+  stop-color: var(--chart-balance);
+  stop-opacity: 0;
 }
 .balance,
 .limit {
@@ -60,7 +63,14 @@
 .limit {
   stroke: var(--chart-floor);
   stroke-width: 1.5;
-  stroke-dasharray: 5 5;
+  stroke-dasharray: 6 5;
+}
+.halo {
+  fill: var(--chart-breach);
+  opacity: 0.2;
+}
+.cursor {
+  fill: var(--chart-balance);
 }
 .marker {
   stroke: var(--surface);
@@ -80,6 +90,13 @@
 .label {
   fill: var(--chart-breach);
 }
+// Keep the marker visible without covering the floor on narrow previews.
+@container (max-width: 26rem) {
+  .compact .callout,
+  .compact .label {
+    display: none;
+  }
+}
 .guide {
   stroke: var(--helper);
   stroke-dasharray: 2 4;
@@ -93,6 +110,20 @@
 }
 .floorDot {
   fill: var(--chart-floor);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing="true"] {
+    .cursor,
+    .cursor + .dot {
+      transition:
+        cx 220ms ease-out,
+        cy 220ms ease-out;
+    }
+
+    .reveal {
+      transition: width 220ms ease-out;
+    }
+  }
 }
 .tooltip,
 .tooltipRight {

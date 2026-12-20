@@ -73,8 +73,6 @@ export function chartLayout(
   const floorLine = positions
     .map((p, i) => (i === 0 ? `M${p.x},${p.floorY}` : `H${p.x}V${p.floorY}`))
     .join(" ");
-  const firstX = positions[0].x;
-  const safeZone = `${floorLine} V${top} H${firstX} Z`;
   const axisLabels = [];
   let previousRight = -Infinity;
   for (const time of timeTicks) {
@@ -93,7 +91,6 @@ export function chartLayout(
     positions,
     balanceLine,
     floorLine,
-    safeZone,
     left,
     right,
     top,
