@@ -61,6 +61,22 @@ fieldset {
 :focus-visible {
   @include m.focus-ring;
 }
+// A keyboard jump to a section should mark its heading, even for tall sections.
+section[tabindex="-1"]:focus-visible {
+  outline: none;
+  > :is(h2, h3):first-child,
+  > :first-child > h2:first-child {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 8% auto 8% t.s(-3);
+      width: t.s(1);
+      border-radius: var(--pill);
+      background: var(--accent);
+    }
+  }
+}
 ::selection {
   background: var(--accent);
   color: var(--page);

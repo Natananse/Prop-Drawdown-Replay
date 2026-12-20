@@ -40,7 +40,7 @@
   font: inherit;
   font-size: var(--fs-base);
   &[aria-invalid="true"] {
-    border-color: var(--accent);
+    border-color: var(--danger);
   }
   &::placeholder {
     color: var(--helper);
