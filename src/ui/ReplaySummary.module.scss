@@ -2,73 +2,92 @@
 @use "../styles/mixins" as m;
 
 .summary {
+  --outcome: var(--safe);
   display: grid;
   gap: t.s(6);
+
+  &[data-outcome="breach"] {
+    --outcome: var(--danger);
+  }
 }
 
 .outcome {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: t.s(3);
-  letter-spacing: -0.035em;
-  font-family: var(--display);
-  font-weight: 550;
-  font-size: var(--fs-lg);
-  line-height: 1.3;
-  scroll-margin-block-start: t.s(3);
+  padding: t.s(3.5) t.s(4);
+  border: var(--hairline) solid
+    color-mix(in srgb, var(--outcome) 25%, transparent);
+  border-radius: var(--r-sm);
+  color: var(--outcome);
+  background: color-mix(in srgb, var(--outcome) 7%, transparent);
+  font: 550 var(--fs-base) / 1.45 var(--body);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 
   svg {
     align-self: flex-start;
-    margin-block-start: t.s(1);
+    margin-block-start: t.s(0.5);
     flex: none;
-    width: t.s(6);
-    height: t.s(6);
-    color: var(--accent);
+    width: t.s(5);
+    height: t.s(5);
   }
-}
-.summary[data-outcome="safe"] .outcome svg {
-  color: var(--safe);
 }
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: t.s(2);
-  margin: 0;
+  gap: t.s(5);
 
   div {
-    border-radius: var(--r-sm);
-    border: var(--hairline) solid var(--line);
-    background: var(--page);
     min-width: 0;
-    padding: t.s(4);
     display: grid;
     align-content: space-between;
     gap: t.s(2);
+
+    + div {
+      padding-inline-start: t.s(6);
+      border-inline-start: var(--hairline) solid var(--line);
+    }
   }
   dt {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
   dd {
-    margin: 0;
     overflow-wrap: anywhere;
-    font-size: var(--fs-md);
-    font-weight: 550;
+    font: 600 clamp(t.s(5), 3vw, t.s(8)) / 1.1 var(--display);
+    font-variant-numeric: tabular-nums;
     letter-spacing: -0.04em;
   }
-}
-.summary[data-outcome="breach"] .stats div:last-child dd {
-  color: var(--accent);
+  div:last-child dd {
+    color: var(--outcome);
+  }
 }
 
 @include m.mobile {
+  .summary {
+    gap: t.s(4);
+  }
+  .outcome {
+    font-size: var(--fs-sm);
+    padding: t.s(3);
+    gap: t.s(2);
+    svg {
+      margin: 0;
+    }
+  }
   .stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: t.s(3);
   }
   .stats div {
-    padding: t.s(3) t.s(4);
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr minmax(0, auto);
     align-items: center;
+    + div {
+      padding-inline-start: 0;
+      border: 0;
+    }
   }
   .stats dd {
     text-align: end;

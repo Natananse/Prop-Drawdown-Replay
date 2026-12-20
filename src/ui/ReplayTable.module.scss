@@ -2,11 +2,21 @@
 
 .details {
   min-width: 0;
-  border-top: var(--hairline) solid var(--line);
-  padding-top: t.s(2);
 }
-.toggle[aria-expanded="true"] svg:last-child {
-  transform: rotate(180deg);
+button.toggle {
+  width: 100%;
+  background: var(--page);
+  border-color: var(--line);
+
+  svg:first-child {
+    color: var(--accent);
+  }
+  svg:last-child {
+    margin-inline-start: auto;
+  }
+  &[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
 }
 .table {
   width: 100%;
@@ -15,6 +25,21 @@
   th:not(:first-child),
   td:not(:first-child) {
     text-align: end;
+    white-space: nowrap;
+  }
+  td:not(:first-child),
+  time span {
+    font-family: var(--mono);
+  }
+  time span {
+    color: var(--muted);
+    display: inline-block;
+  }
+  tr:has(.breach) {
+    background: var(--danger-wash);
+    td:nth-child(2) {
+      color: var(--danger);
+    }
   }
 }
 .breach {
@@ -22,8 +47,9 @@
   align-items: center;
   gap: t.s(1);
   margin-inline-start: t.s(2);
-  color: var(--accent);
+  color: var(--danger);
   font-size: var(--fs-xs);
+  white-space: nowrap;
 }
 .pages {
   display: flex;

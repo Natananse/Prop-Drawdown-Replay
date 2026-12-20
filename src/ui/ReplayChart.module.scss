@@ -1,9 +1,12 @@
 @use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
 
 .chart {
   display: grid;
   gap: t.s(3);
   min-width: 0;
+  padding-top: t.s(5);
+  border-top: var(--hairline) solid var(--line);
 }
 .header,
 .exports {
@@ -20,7 +23,15 @@
   margin: 0;
 }
 .exports {
-  gap: t.s(1);
+  gap: t.s(2);
+
+  button {
+    color: var(--muted);
+    border-color: var(--line);
+    &:hover {
+      color: var(--ink);
+    }
+  }
 }
 .note,
 .error {
@@ -29,5 +40,22 @@
   color: var(--muted);
 }
 .error {
-  color: var(--accent);
+  color: var(--danger);
+}
+
+@include m.mobile {
+  .exports {
+    gap: t.s(1);
+
+    button[data-size="sm"] {
+      padding-inline: t.s(2);
+      gap: t.s(1.5);
+    }
+  }
+}
+
+@media (max-width: 23rem) {
+  .exports button svg {
+    display: none;
+  }
 }
