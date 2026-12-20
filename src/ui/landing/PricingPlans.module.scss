@@ -4,10 +4,11 @@
 .section,
 .detail {
   @include m.container;
-  padding-block-start: var(--section);
+  margin-block-start: var(--section);
 }
 
 .detail {
+  margin-block-start: 0;
   padding-block: t.s(12) var(--section);
 }
 
@@ -19,8 +20,8 @@
   margin-block-end: t.s(9);
 
   h2 {
-    font: 550 var(--type-section) / 1.08 var(--display);
-    letter-spacing: -0.045em;
+    font: 630 var(--type-section) / 1.08 var(--display);
+    letter-spacing: -0.04em;
   }
 
   a {

@@ -18,6 +18,11 @@
 .name {
   font: 600 var(--fs-lg) / 1.2 var(--display);
 }
+.free {
+  background:
+    linear-gradient(120deg, var(--accent-wash), transparent 72%), var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
 .free > a {
   width: fit-content;
 }
@@ -34,7 +39,7 @@
     color: var(--ink);
     font: 550 clamp(t.s(11), 5vw, t.s(15)) / 1 var(--display);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.04em;
   }
 }
 
@@ -56,7 +61,7 @@
   svg {
     width: t.s(4);
     height: t.s(4);
-    color: var(--ink);
+    color: var(--accent);
     flex: none;
   }
 }

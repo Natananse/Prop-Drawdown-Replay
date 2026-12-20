@@ -1,35 +1,27 @@
 @use "../styles/tokens" as t;
 @use "../styles/mixins" as m;
 
-.main {
-  margin-block-start: t.s(4);
-}
-
 .heading {
   display: grid;
-  gap: t.s(4);
+  gap: t.s(5);
   max-width: 50%;
-
   h1 {
-    max-width: 12ch;
-    font: 550 clamp(t.s(11), 6vw, t.s(21)) / 1.02 var(--display);
-    letter-spacing: -0.055em;
-    text-wrap: balance;
+    font: 640 clamp(t.s(11), 6.4vw, t.s(23)) / 1 var(--display);
+    letter-spacing: -0.045em;
+    span {
+      display: block;
+      color: var(--highlight);
+    }
   }
-
   p {
     font-size: var(--fs-md);
     line-height: 1.5;
   }
-
   @include m.mobile {
     max-width: 100%;
     gap: t.s(3);
-  }
-}
-
-@include m.mobile {
-  .main {
-    margin-block-start: t.s(2);
+    p {
+      font-size: var(--fs-base);
+    }
   }
 }

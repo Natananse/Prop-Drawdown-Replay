@@ -91,7 +91,6 @@ function HeroVideo({ device, active, paused, onPauseChange }: VideoProps) {
           ) : (
             <Play size={15} aria-hidden="true" />
           )}
-          {label}
         </Button>
       )}
     </>

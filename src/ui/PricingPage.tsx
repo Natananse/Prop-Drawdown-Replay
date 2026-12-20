@@ -8,10 +8,12 @@ export function PricingPage() {
   return (
     <>
       <Header currentPage="pricing" />
-      <main className={styles.main} id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1}>
         <PricingBackground>
           <div className={styles.heading}>
-            <h1>Plans and pricing</h1>
+            <h1>
+              Plans and <span>pricing</span>
+            </h1>
             <p>Replay your account history for free.</p>
           </div>
         </PricingBackground>
