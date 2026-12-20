@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowDown, Check, CircleAlert, FileUp } from "lucide-react";
+import { ArrowDown, Check, CircleAlert, Upload } from "lucide-react";
 import type { ColumnMapping } from "../lib/parseBalanceCsv";
 import type { CsvView } from "../lib/readBalanceData";
 import { Button } from "./components/button";
@@ -79,8 +79,10 @@ export function BalanceInput({
             if (file) onFile(file);
           }}
         >
-          <FileUp aria-hidden="true" />
-          <strong>Drop a CSV or choose a file</strong>
+          <Upload aria-hidden="true" />
+          <strong>
+            Drop a CSV or <span>choose a file</span>
+          </strong>
           <span>CSV or TSV with dates and balances</span>
         </button>
         <div className={styles.paste}>
@@ -124,7 +126,7 @@ export function BalanceInput({
             "Reading your balances…"
           ) : parsed?.kind === "ready" ? (
             <>
-              <span>
+              <span className={styles.loaded}>
                 <Check aria-hidden="true" />
                 {parsed.points.length.toLocaleString()}{" "}
                 {parsed.points.length === 1 ? "balance" : "balances"}

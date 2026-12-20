@@ -3,35 +3,34 @@
 
 .mapping {
   min-width: 0;
-  border: var(--hairline) solid var(--line);
-  border-radius: var(--r-sm);
+  border-top: var(--hairline) solid var(--line);
   display: grid;
-  padding: t.s(4);
-  gap: t.s(4);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: t.s(4);
+  gap: t.s(3);
 
   legend {
     font-weight: 600;
-    padding-inline: t.s(2);
+    padding: 0 t.s(3) 0 0;
     font-size: var(--fs-sm);
   }
 }
 .field {
   min-width: 0;
   display: grid;
-  align-content: start;
-  gap: t.s(2);
+  align-items: center;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: t.s(1) t.s(3);
   label {
     font-size: var(--fs-sm);
     font-weight: 550;
   }
-  select {
-    width: 100%;
-    min-width: 0;
+  p {
+    grid-column: 1 / -1;
+    font-size: var(--fs-xs);
   }
 }
 @include m.mobile {
-  .mapping {
-    grid-template-columns: 1fr;
+  .field {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

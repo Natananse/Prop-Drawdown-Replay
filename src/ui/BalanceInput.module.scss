@@ -3,41 +3,57 @@
 
 .fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: t.s(4);
 }
 
 .dropZone {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   align-content: center;
-  cursor: pointer;
   text-align: center;
-  min-height: t.s(34);
-  padding: t.s(5);
+  min-height: t.s(38);
+  padding: t.s(5) t.s(3);
   border: var(--hairline) dashed var(--line-strong);
   border-radius: var(--r-sm);
   color: var(--muted);
   background: var(--page);
   gap: t.s(1.5);
 
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(circle, var(--line-strong) 1px, transparent 1px)
+      center / t.s(3.5) t.s(3.5);
+    mask-image: radial-gradient(ellipse, transparent 36%, black);
+  }
   svg {
-    color: var(--ink);
-    width: t.s(6);
-    height: t.s(6);
-    margin-block-end: t.s(1);
+    color: var(--accent);
+    width: t.s(7);
+    height: t.s(7);
+    margin-block-end: t.s(1.5);
+    stroke-width: 1.75;
   }
   strong {
     font-size: var(--fs-base);
     color: var(--ink);
-    font-weight: 550;
+    font-weight: 600;
+    span {
+      color: var(--accent);
+    }
   }
-  span {
-    font-size: var(--fs-sm);
+  > span {
+    font-size: var(--fs-xs);
   }
   &:hover,
   &[data-dragging="true"] {
-    border-color: var(--ink);
-    background: var(--raised);
+    border-color: var(--accent);
+    background: var(--accent-wash);
   }
   &:focus-visible {
     @include m.focus-ring;
@@ -47,11 +63,6 @@
   display: grid;
   min-width: 0;
   gap: t.s(2);
-}
-.paste textarea {
-  width: 100%;
-  resize: vertical;
-  font-family: var(--mono);
 }
 .labelRow {
   display: flex;
@@ -64,10 +75,10 @@
     font-size: var(--fs-sm);
     font-weight: 550;
   }
-  button {
-    color: var(--muted);
-    text-decoration: underline;
-    text-underline-offset: t.s(1);
+  button[data-size="sm"] {
+    color: var(--accent);
+    margin-inline-end: t.s(-2);
+    padding-inline: t.s(2);
   }
 }
 .feedback {
@@ -91,14 +102,20 @@
     overflow-wrap: anywhere;
   }
   a {
-    min-height: t.s(11);
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: t.s(1);
+    min-height: var(--target);
+    color: var(--accent);
+    font-weight: 550;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: t.s(1);
+    }
   }
   svg {
     flex: none;
     width: t.s(4);
     height: t.s(4);
+  }
+  .loaded svg {
+    color: var(--safe);
   }
 }

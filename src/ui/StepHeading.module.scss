@@ -1,15 +1,12 @@
 @use "../styles/tokens" as t;
 
 .heading {
-  margin: 0 0 t.s(6);
+  margin: 0 0 t.s(5);
   display: flex;
   align-items: center;
   gap: t.s(3);
-  font-family: var(--display);
-  font-size: var(--fs-lg);
-  line-height: 1.2;
+  font: 650 var(--fs-lg) / 1.2 var(--display);
   letter-spacing: -0.035em;
-  font-weight: 600;
 }
 
 .number {
@@ -18,10 +15,10 @@
   width: t.s(8);
   height: t.s(8);
   flex: none;
-  border-radius: var(--pill);
-  border: var(--hairline) solid var(--line-strong);
-  font: 550 var(--fs-xs)/1 var(--mono);
-  color: var(--muted);
+  border-radius: t.s(2);
+  font: 600 var(--fs-sm)/1 var(--mono);
+  background: var(--accent-wash);
+  color: var(--accent);
   letter-spacing: normal;
 }
 

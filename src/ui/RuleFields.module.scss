@@ -25,18 +25,20 @@
 }
 .amount {
   position: relative;
+  min-width: 0;
   span {
     position: absolute;
     inset-inline-start: t.s(3.5);
     top: 50%;
     transform: translateY(-50%);
     color: var(--helper);
-    font-size: var(--fs-sm);
+    font-family: var(--mono);
     pointer-events: none;
   }
   input {
-    width: 100%;
     padding-inline-start: t.s(8);
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
   }
 }
 .advanced {
@@ -50,27 +52,33 @@
   gap: t.s(3);
   flex-wrap: wrap;
 }
-.advancedToggle {
-  svg {
-    width: t.s(4);
-    height: t.s(4);
+button.advancedToggle {
+  margin-inline-start: t.s(-2);
+  padding-inline: t.s(2);
+  color: var(--muted);
+  &:hover,
+  &[data-state="open"] {
+    color: var(--ink);
   }
   &[data-state="open"] svg {
     transform: rotate(180deg);
   }
 }
 .startingLimit {
+  margin-inline-start: auto;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: t.s(2);
   color: var(--muted);
   font-size: var(--fs-sm);
   overflow-wrap: anywhere;
+  min-height: var(--target);
 
   b {
     color: var(--ink);
-    font-weight: 600;
+    font: 600 var(--fs-base) / 1.3 var(--mono);
+    letter-spacing: -0.035em;
   }
 }
 .dayStart {
@@ -82,5 +90,15 @@
 @include m.mobile {
   .money {
     gap: t.s(3);
+  }
+}
+@media (max-width: 24rem) {
+  .advancedRow {
+    gap: 0;
+  }
+  .startingLimit {
+    width: 100%;
+    justify-content: space-between;
+    order: -1;
   }
 }
