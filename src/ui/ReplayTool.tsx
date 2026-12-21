@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useRef, useState } from "react";
-import { ChartNoAxesCombined } from "lucide-react";
+import { ArrowUp, ChartNoAxesCombined } from "lucide-react";
 import { replayBalances } from "../engine/replayBalances";
 import { exampleBalanceCsv, exampleRuleInputs } from "../lib/exampleBalanceCsv";
 import type { ColumnMapping } from "../lib/parseBalanceCsv";
@@ -8,6 +8,7 @@ import { BalanceInput } from "./BalanceInput";
 import { ReplaySummary } from "./ReplaySummary";
 import { ReplayTimeline } from "./ReplayTimeline";
 import { RuleFields } from "./RuleFields";
+import { RuleOptions } from "./RuleOptions";
 import { StepHeading } from "./StepHeading";
 import { useDelayedLoading, useParsedBalances } from "./useParsedBalances";
 import styles from "./ReplayTool.module.scss";
@@ -111,7 +112,16 @@ function ToolSession({ startWithExample }: { startWithExample: boolean }) {
         tabIndex={-1}
         aria-labelledby="step-3"
       >
-        <StepHeading step={3} title="See what happened" />
+        <div className={styles.resultHeader}>
+          <StepHeading step={3} title="Replay results" />
+          {result && (
+            <RuleOptions
+              compact
+              value={rules.mode}
+              onChange={(mode) => setRules({ ...rules, mode })}
+            />
+          )}
+        </div>
         {result ? (
           <div className={styles.result}>
             <ReplaySummary result={result} />
@@ -125,6 +135,10 @@ function ToolSession({ startWithExample }: { startWithExample: boolean }) {
               <ReplayChart result={result} />
             </Suspense>
             <ReplayTimeline result={result} />
+            <a className={styles.edit} href="#tool">
+              <ArrowUp aria-hidden="true" size={16} />
+              Edit rules and balances
+            </a>
           </div>
         ) : (
           <div className={styles.empty} role="status" aria-busy={busy}>

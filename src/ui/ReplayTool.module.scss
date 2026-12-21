@@ -37,10 +37,38 @@
   }
 }
 
+.resultHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: t.s(4);
+  margin-block-end: t.s(5);
+
+  h3 {
+    margin: 0;
+  }
+}
+
 .result {
   display: grid;
   gap: t.s(7);
   min-width: 0;
+}
+
+.edit {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: t.s(2);
+  min-height: var(--target);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  color: var(--accent);
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: t.s(1);
+  }
 }
 
 .empty {

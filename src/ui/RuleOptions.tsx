@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { LossLimitMode } from "../engine/replayTypes";
 import styles from "./RuleOptions.module.scss";
 import tool from "./ReplayTool.module.scss";
@@ -26,35 +27,49 @@ const modeOrder: LossLimitMode[] = ["end-of-day", "intraday", "fixed"];
 export function RuleOptions({
   value,
   onChange,
+  compact = false,
 }: {
   value: LossLimitMode;
   onChange: (mode: LossLimitMode) => void;
+  compact?: boolean;
 }) {
+  const name = useId();
   return (
-    <fieldset className={styles.choices} aria-describedby="rule-help">
+    <fieldset
+      className={compact ? styles.compact : styles.choices}
+      aria-describedby={compact ? undefined : "rule-help"}
+    >
       <legend>Loss limit rule</legend>
       <div className={styles.options}>
         {modeOrder.map((mode) => (
-          <label key={mode} className={styles.choice}>
+          <label
+            key={mode}
+            className={styles.choice}
+            title={compact ? modes[mode].description : undefined}
+          >
             <input
               type="radio"
-              name="rule-mode"
+              name={name}
               value={mode}
               checked={value === mode}
               onChange={() => onChange(mode)}
             />
-            <span className={styles.indicator} aria-hidden="true" />
+            {!compact && (
+              <span className={styles.indicator} aria-hidden="true" />
+            )}
             <svg viewBox="0 0 64 32" fill="none" aria-hidden="true">
-              <path className={styles.baseline} d="M2 29H62" />
+              {!compact && <path className={styles.baseline} d="M2 29H62" />}
               <path d={modes[mode].path} />
             </svg>
             <span>{modes[mode].name}</span>
           </label>
         ))}
       </div>
-      <p className={tool.hint} id="rule-help">
-        {modes[value].description}
-      </p>
+      {!compact && (
+        <p className={tool.hint} id="rule-help">
+          {modes[value].description}
+        </p>
+      )}
     </fieldset>
   );
 }
