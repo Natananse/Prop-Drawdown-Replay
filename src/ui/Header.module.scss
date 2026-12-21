@@ -22,6 +22,10 @@
 }
 .links {
   gap: clamp(t.s(5), 2.75vw, t.s(10));
+  svg,
+  .launch {
+    display: none;
+  }
   a {
     display: inline-flex;
     align-items: center;
@@ -31,6 +35,7 @@
     letter-spacing: -0.015em;
     font-weight: 500;
     &:hover,
+    &:focus-visible,
     &[aria-current="page"] {
       color: var(--accent);
     }
@@ -98,6 +103,10 @@
   }
   .menu {
     display: grid;
+    &[aria-expanded="true"] {
+      color: var(--accent);
+      background: var(--accent-wash);
+    }
   }
   .navigation {
     order: 1;
@@ -109,14 +118,42 @@
   .links {
     @include m.glass-surface;
     position: absolute;
-    inset: calc(100% + #{t.s(2)}) var(--gutter) auto;
+    top: calc(100% + #{t.s(2)});
+    inset-inline-end: var(--gutter);
+    width: min(#{t.s(80)}, calc(100% - 2 * var(--gutter)));
+    max-height: calc(100dvh - #{t.s(22)});
+    overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
-    padding: t.s(2) t.s(4);
+    gap: t.s(0.5);
+    padding: t.s(2);
     background: var(--surface);
     &[data-open="false"] {
       display: none;
+    }
+    svg {
+      display: block;
+      width: t.s(4.5);
+      height: t.s(4.5);
+      stroke-width: 1.75;
+    }
+    a {
+      gap: t.s(3);
+      padding-inline: t.s(3);
+      border-radius: var(--r-sm);
+      &.launch {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      &:hover,
+      &:focus-visible {
+        background: var(--raised);
+      }
+      &:active,
+      &[aria-current="page"] {
+        background: var(--accent-wash);
+        color: var(--accent);
+      }
     }
   }
 }
@@ -139,5 +176,8 @@
 @media (max-width: 23rem) {
   .actions a[data-size="sm"] {
     display: none;
+  }
+  .links .launch {
+    display: inline-flex;
   }
 }

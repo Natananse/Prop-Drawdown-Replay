@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  Activity,
+  ArrowUpRight,
+  CircleQuestionMark,
+  ListOrdered,
+  Menu,
+  Tag,
+  X,
+} from "lucide-react";
 import { ThemePicker } from "./ThemePicker";
 import { Brand } from "./components/Brand";
 import { Button } from "./components/button";
@@ -73,10 +81,20 @@ export function Header({ currentPage }: { currentPage?: "pricing" }) {
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <div className={styles.links} id="primary-navigation" data-open={open}>
+          <a
+            className={styles.launch}
+            href={prefix + "#tool"}
+            onClick={selectLink}
+          >
+            <ArrowUpRight aria-hidden="true" />
+            Launch tool
+          </a>
           <a href={prefix + "#example"} onClick={selectLink}>
+            <Activity aria-hidden="true" />
             Example replay
           </a>
           <a href={prefix + "#how-it-works"} onClick={selectLink}>
+            <ListOrdered aria-hidden="true" />
             How it works
           </a>
           <a
@@ -84,9 +102,11 @@ export function Header({ currentPage }: { currentPage?: "pricing" }) {
             onClick={selectLink}
             aria-current={currentPage ? "page" : undefined}
           >
+            <Tag aria-hidden="true" />
             Pricing
           </a>
           <a href={prefix + "#faq"} onClick={selectLink}>
+            <CircleQuestionMark aria-hidden="true" />
             FAQ
           </a>
         </div>
