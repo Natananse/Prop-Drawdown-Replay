@@ -27,7 +27,7 @@ export function Hero({ onExample }: { onExample: () => void }) {
           </Button>
           <Button onClick={onExample} variant="outline" size="lg">
             <Play aria-hidden="true" />
-            Try example
+            Play example
           </Button>
         </div>
         <ProofRow />

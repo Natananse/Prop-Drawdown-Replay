@@ -1,15 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Header } from "./Header";
 import { ReplayTool } from "./ReplayTool";
 import { Hero } from "./landing/Hero";
-import { ExamplePreview } from "./landing/ExamplePreview";
+import { ExamplePreview, type ExamplePlayer } from "./landing/ExamplePreview";
 import { HowItWorks } from "./landing/HowItWorks";
 import { PricingPlans } from "./landing/PricingPlans";
 import { Faq } from "./landing/Faq";
 import { Footer } from "./landing/Footer";
 
 export function ReplayScreen() {
-  const [exampleRequest, setExampleRequest] = useState(0);
+  const example = useRef<ExamplePlayer>(null);
   useEffect(() => {
     // A cross-page fragment can arrive before React has mounted its destination.
     const target = document.getElementById(window.location.hash.slice(1));
@@ -40,20 +40,14 @@ export function ReplayScreen() {
       .forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    if (!exampleRequest) return;
-    const result = document.getElementById("result");
-    result?.focus({ preventScroll: true });
-    result?.scrollIntoView({ block: "start" });
-  }, [exampleRequest]);
   return (
     <>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <Hero onExample={() => setExampleRequest((request) => request + 1)} />
-        <ExamplePreview />
+        <Hero onExample={() => example.current?.playFromStart()} />
+        <ExamplePreview ref={example} />
         <HowItWorks />
-        <ReplayTool exampleRequest={exampleRequest} />
+        <ReplayTool />
         <PricingPlans />
         <Faq />
       </main>

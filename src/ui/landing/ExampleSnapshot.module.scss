@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: t.s(6) t.s(7);
+  padding: t.s(6) var(--inset);
   border-inline-end: var(--hairline) solid var(--line);
 
   &[data-breached="true"] {
@@ -64,21 +64,8 @@
   dd {
     font: 550 var(--fs-sm) var(--mono);
   }
-}
-
-.time {
-  display: flex;
-  align-items: center;
-  gap: t.s(2);
-  margin-block-start: auto;
-  padding-block-start: t.s(5);
-  color: var(--helper);
-  font-size: var(--fs-xs);
-}
-
-@include m.tablet {
-  .snapshot {
-    padding-inline: t.s(5);
+  div:last-child dd {
+    color: var(--status);
   }
 }
 
@@ -103,8 +90,7 @@
   }
   .metrics {
     grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
+    grid-template-columns: auto auto;
     justify-content: space-between;
     gap: t.s(2);
     margin-block-start: t.s(3);
@@ -117,8 +103,17 @@
   .metrics dd {
     font-size: var(--fs-xs);
   }
-  .time {
-    grid-column: 1 / -1;
-    padding-block-start: t.s(2);
+}
+
+@media (max-width: 24rem) {
+  .metrics div {
+    display: grid;
+    gap: 0;
+    &:nth-child(even) {
+      text-align: end;
+    }
+  }
+  .status {
+    padding-inline: t.s(2);
   }
 }

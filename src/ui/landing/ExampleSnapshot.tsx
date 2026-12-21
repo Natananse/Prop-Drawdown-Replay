@@ -1,9 +1,15 @@
-import { CircleAlert, CircleCheck, Clock3 } from "lucide-react";
-import type { ReplayPoint } from "../../engine/replayTypes";
-import { formatDateTime, formatMoney } from "../../lib/formatReplay";
+import { CircleAlert, CircleCheck } from "lucide-react";
+import type { ReplayPoint, ReplayRules } from "../../engine/replayTypes";
+import { formatMoney } from "../../lib/formatReplay";
 import styles from "./ExampleSnapshot.module.scss";
 
-export function ExampleSnapshot({ point }: { point: ReplayPoint }) {
+export function ExampleSnapshot({
+  point,
+  rules,
+}: {
+  point: ReplayPoint;
+  rules: ReplayRules;
+}) {
   const difference = point.balanceCents - point.floorCents;
   const breached = difference <= 0;
   const StatusIcon = breached ? CircleAlert : CircleCheck;
@@ -21,6 +27,14 @@ export function ExampleSnapshot({ point }: { point: ReplayPoint }) {
       </span>
       <dl className={styles.metrics}>
         <div>
+          <dt>Starting balance</dt>
+          <dd>{formatMoney(rules.startingBalanceCents)}</dd>
+        </div>
+        <div>
+          <dt>Allowed loss</dt>
+          <dd>{formatMoney(rules.allowedLossCents)}</dd>
+        </div>
+        <div>
           <dt>Loss limit</dt>
           <dd>{formatMoney(point.floorCents)}</dd>
         </div>
@@ -29,10 +43,6 @@ export function ExampleSnapshot({ point }: { point: ReplayPoint }) {
           <dd>{formatMoney(Math.abs(difference))}</dd>
         </div>
       </dl>
-      <p className={styles.time}>
-        <Clock3 aria-hidden="true" size={14} />
-        {formatDateTime(point.time)} UTC
-      </p>
     </div>
   );
 }

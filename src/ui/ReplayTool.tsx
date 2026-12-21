@@ -17,16 +17,10 @@ const ReplayChart = lazy(() =>
   import("./ReplayChart").then((module) => ({ default: module.ReplayChart })),
 );
 
-export function ReplayTool({ exampleRequest }: { exampleRequest: number }) {
-  return (
-    <ToolSession key={exampleRequest} startWithExample={exampleRequest > 0} />
-  );
-}
-
-function ToolSession({ startWithExample }: { startWithExample: boolean }) {
+export function ReplayTool() {
   const [rules, setRules] = useState(exampleRuleInputs);
-  const [text, setText] = useState(startWithExample ? exampleBalanceCsv : "");
-  const [source, setSource] = useState(startWithExample ? "Example data" : "");
+  const [text, setText] = useState("");
+  const [source, setSource] = useState("");
   const [mapping, setMapping] = useState<Partial<ColumnMapping>>();
   const [fileError, setFileError] = useState("");
   const [reading, setReading] = useState(false);

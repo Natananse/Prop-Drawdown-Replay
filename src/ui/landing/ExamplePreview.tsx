@@ -1,6 +1,21 @@
-import { useEffect, useState } from "react";
-import { Activity, ChevronDown, Pause, Play } from "lucide-react";
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
+import {
+  Activity,
+  ChevronDown,
+  Clock3,
+  Pause,
+  Play,
+  StepBack,
+  StepForward,
+} from "lucide-react";
 import { replayBalances } from "../../engine/replayBalances";
+import type { LossLimitMode } from "../../engine/replayTypes";
 import {
   exampleBalanceCsv,
   exampleRuleInputs,
@@ -11,32 +26,66 @@ import {
   formatDate,
   formatDateTime,
   formatMoney,
+  formatTime,
 } from "../../lib/formatReplay";
 import { BalancePlot } from "../BalancePlot";
 import { ChartLegend } from "../ChartLegend";
+import { RuleOptions } from "../RuleOptions";
 import { ExampleSnapshot } from "./ExampleSnapshot";
 import styles from "./ExamplePreview.module.scss";
 
-function replayExample() {
+function loadExamples() {
   const parsed = parseBalanceCsv(exampleBalanceCsv);
-  const rules = parseRuleInputs(exampleRuleInputs);
-  if (parsed.kind !== "ready" || rules.kind !== "ready")
+  const inputs = parseRuleInputs(exampleRuleInputs);
+  if (parsed.kind !== "ready" || inputs.kind !== "ready")
     throw new Error("The built-in example could not be read.");
-  return replayBalances(parsed.points, rules.rules);
+
+  const run = (mode: LossLimitMode) => {
+    const rules = { ...inputs.rules, mode };
+    const result = replayBalances(parsed.points, rules);
+    // Stop on the same balance the full replay reports as its outcome.
+    const end = result.firstBreachIndex ?? result.points.length - 1;
+    return {
+      result: { ...result, points: result.points.slice(0, end + 1) },
+      end,
+      rules,
+    };
+  };
+
+  return {
+    "end-of-day": run("end-of-day"),
+    intraday: run("intraday"),
+    fixed: run("fixed"),
+  };
 }
 
-const example = replayExample();
-const first = example.points[0];
-const end = example.points.length - 1;
-const last = example.points[end];
+const examples = loadExamples();
 
-export function ExamplePreview() {
+export type ExamplePlayer = { playFromStart: () => void };
+
+export function ExamplePreview({ ref }: { ref: Ref<ExamplePlayer> }) {
+  const section = useRef<HTMLElement>(null);
+  const [mode, setMode] = useState(exampleRuleInputs.mode);
+  const { result, end, rules } = examples[mode];
   const [index, setIndex] = useState(end);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const point = example.points[index];
+  const point = result.points[index];
   const action = playing ? "Pause example" : "Play example";
   const Control = playing ? Pause : Play;
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      playFromStart() {
+        section.current?.focus({ preventScroll: true });
+        section.current?.scrollIntoView({ block: "start" });
+        setIndex(0);
+        setPlaying(true);
+      },
+    }),
+    [],
+  );
 
   useEffect(() => {
     if (!playing) return;
@@ -45,11 +94,25 @@ export function ExamplePreview() {
       if (index + 1 === end) setPlaying(false);
     }, 600 / speed);
     return () => window.clearTimeout(timer);
-  }, [index, playing, speed]);
+  }, [index, playing, speed, end]);
+
+  function seek(next: number) {
+    setPlaying(false);
+    setIndex(next);
+  }
+
+  function changeMode(next: LossLimitMode) {
+    const nextEnd = examples[next].end;
+    // Compare outcomes at the end, or the same timestamp while inspecting a run.
+    seek(index === end ? nextEnd : Math.min(index, nextEnd));
+    setMode(next);
+  }
 
   return (
     <section
+      ref={section}
       id="example"
+      tabIndex={-1}
       className={styles.window}
       aria-labelledby="example-heading"
     >
@@ -58,9 +121,43 @@ export function ExamplePreview() {
           <Activity aria-hidden="true" size={21} /> Example replay
         </h2>
         <span className={styles.dates}>
-          {formatDate(first.time)} – {formatDate(last.time)} UTC
+          {formatDate(result.points[0].time)} –{" "}
+          {formatDate(result.points[end].time)} UTC
         </span>
+        <RuleOptions compact value={mode} onChange={changeMode} />
+      </header>
+      <div className={styles.workspace}>
+        <ExampleSnapshot point={point} rules={rules} />
+        <div className={styles.plot} data-playing={playing && index > 0}>
+          <div className={styles.plotTitle}>
+            <h3>Balance history</h3>
+            <ChartLegend />
+          </div>
+          <BalancePlot result={result} compact playhead={index} />
+        </div>
+      </div>
+      <div className={styles.controls}>
+        <time
+          className={styles.time}
+          dateTime={new Date(point.time).toISOString()}
+        >
+          <Clock3 aria-hidden="true" size={15} />
+          <span>
+            {formatDate(point.time)}
+            <span className={styles.clock}>{formatTime(point.time)} UTC</span>
+          </span>
+        </time>
         <div className={styles.transport}>
+          <button
+            type="button"
+            className={styles.step}
+            aria-label="Previous balance"
+            title="Previous balance"
+            disabled={index === 0}
+            onClick={() => seek(index - 1)}
+          >
+            <StepBack aria-hidden="true" size={17} fill="currentColor" />
+          </button>
           <button
             type="button"
             className={styles.play}
@@ -71,7 +168,17 @@ export function ExamplePreview() {
               setPlaying(!playing);
             }}
           >
-            <Control aria-hidden="true" size={14} fill="currentColor" />
+            <Control aria-hidden="true" size={15} fill="currentColor" />
+          </button>
+          <button
+            type="button"
+            className={styles.step}
+            aria-label="Next balance"
+            title="Next balance"
+            disabled={index === end}
+            onClick={() => seek(index + 1)}
+          >
+            <StepForward aria-hidden="true" size={17} fill="currentColor" />
           </button>
           <input
             type="range"
@@ -81,12 +188,12 @@ export function ExamplePreview() {
             value={index}
             aria-label="Example replay position"
             aria-valuetext={`${formatDateTime(point.time)} UTC, ${formatMoney(point.balanceCents)}`}
-            style={{ backgroundSize: `${(100 * index) / end}% 3px, 100% 3px` }}
-            onChange={(event) => {
-              setPlaying(false);
-              setIndex(event.currentTarget.valueAsNumber);
-            }}
+            style={{ backgroundSize: `${(100 * index) / end}% 4px, 100% 4px` }}
+            onChange={(event) => seek(event.currentTarget.valueAsNumber)}
           />
+          <span className={styles.count}>
+            <b>{index + 1}</b> / {end + 1}
+          </span>
           <label className={styles.speed}>
             {speed}× <ChevronDown aria-hidden="true" size={13} />
             <select
@@ -101,16 +208,6 @@ export function ExamplePreview() {
               ))}
             </select>
           </label>
-        </div>
-      </header>
-      <div className={styles.workspace}>
-        <ExampleSnapshot point={point} />
-        <div className={styles.plot} data-playing={playing && index > 0}>
-          <div className={styles.plotTitle}>
-            <h3>Balance history</h3>
-            <ChartLegend />
-          </div>
-          <BalancePlot result={example} compact playhead={index} />
         </div>
       </div>
     </section>
