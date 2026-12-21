@@ -70,11 +70,6 @@ function ToolSession({ startWithExample }: { startWithExample: boolean }) {
     }
   }
 
-  function showExample() {
-    setRules(exampleRuleInputs);
-    replaceData(exampleBalanceCsv, "Example data");
-  }
-
   function resultPrompt() {
     if (fileError) return "Choose a file or paste your balances.";
     if (parsedRules.kind === "error") return "Check your rule settings.";
@@ -104,10 +99,11 @@ function ToolSession({ startWithExample }: { startWithExample: boolean }) {
         loading={delayed}
         source={source}
         fileError={fileError}
+        resultReady={Boolean(result)}
         onFile={openFile}
         onText={(value) => replaceData(value, "")}
         onMapping={setMapping}
-        onExample={showExample}
+        onExample={() => replaceData(exampleBalanceCsv, "Example data")}
       />
       <section
         className={styles.step}

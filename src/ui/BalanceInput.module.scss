@@ -34,9 +34,12 @@
   }
   svg {
     color: var(--accent);
-    width: t.s(7);
-    height: t.s(7);
-    margin-block-end: t.s(1.5);
+    width: var(--target);
+    height: var(--target);
+    padding: t.s(2.25);
+    border-radius: var(--r-sm);
+    background: var(--accent-wash);
+    margin-block-end: t.s(1);
     stroke-width: 1.75;
   }
   strong {
@@ -54,6 +57,13 @@
   &[data-dragging="true"] {
     border-color: var(--accent);
     background: var(--accent-wash);
+  }
+  &[data-dragging="true"] {
+    border-style: solid;
+    svg {
+      color: var(--accent-ink);
+      background: var(--highlight);
+    }
   }
   &:focus-visible {
     @include m.focus-ring;
@@ -79,6 +89,18 @@
     color: var(--accent);
     margin-inline-end: t.s(-2);
     padding-inline: t.s(2);
+
+    &.clear {
+      color: var(--muted);
+      gap: t.s(1);
+      &:hover {
+        color: var(--danger);
+      }
+      svg {
+        width: t.s(4);
+        height: t.s(4);
+      }
+    }
   }
 }
 .feedback {
@@ -93,7 +115,7 @@
   &:empty {
     display: none;
   }
-  span,
+  > span,
   a {
     display: inline-flex;
     gap: t.s(2);
@@ -103,6 +125,7 @@
   }
   a {
     min-height: var(--target);
+    margin-inline-start: auto;
     color: var(--accent);
     font-weight: 550;
     &:hover {
@@ -115,7 +138,24 @@
     width: t.s(4);
     height: t.s(4);
   }
-  .loaded svg {
+}
+.loaded {
+  flex: 1 1 t.s(30);
+  color: var(--ink);
+  font-weight: 550;
+  svg {
     color: var(--safe);
   }
+  > span {
+    min-width: 0;
+  }
+}
+.source {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

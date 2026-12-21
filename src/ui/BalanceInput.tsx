@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowDown, Check, CircleAlert, Upload } from "lucide-react";
+import { ArrowDown, CircleAlert, CircleCheck, FileUp, X } from "lucide-react";
 import type { ColumnMapping } from "../lib/parseBalanceCsv";
 import type { CsvView } from "../lib/readBalanceData";
 import { Button } from "./components/button";
@@ -15,6 +15,7 @@ type BalanceInputProps = {
   fileError: string;
   source: string;
   loading: boolean;
+  resultReady: boolean;
   onText: (text: string) => void;
   onFile: (file: File) => void;
   onExample: () => void;
@@ -25,6 +26,7 @@ export function BalanceInput({
   text,
   data,
   loading,
+  resultReady,
   fileError,
   source,
   onText,
@@ -33,11 +35,16 @@ export function BalanceInput({
   onMapping,
 }: BalanceInputProps) {
   const picker = useRef<HTMLInputElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
   const [dragging, setDragging] = useState(false);
   const parsed = data?.parsed;
-  const error =
-    fileError ||
-    (parsed?.kind === "error" && text.trim() ? parsed.message : "");
+  const canClear = Boolean(text || source || fileError || !data);
+  let error = fileError;
+  if (!error && parsed?.kind === "error") {
+    if (text.trim()) error = parsed.message;
+    else if (source)
+      error = "This file is empty. Choose another file or paste your balances.";
+  }
   return (
     <section className={tool.step} aria-labelledby="step-2">
       <StepHeading step={2} title="Add your numbers" />
@@ -79,20 +86,48 @@ export function BalanceInput({
             if (file) onFile(file);
           }}
         >
-          <Upload aria-hidden="true" />
+          <FileUp aria-hidden="true" />
           <strong>
-            Drop a CSV or <span>choose a file</span>
+            {dragging ? (
+              "Release to load your balances"
+            ) : (
+              <>
+                Drop a CSV or <span>choose a file</span>
+              </>
+            )}
           </strong>
           <span>CSV or TSV with dates and balances</span>
         </button>
         <div className={styles.paste}>
           <div className={styles.labelRow}>
             <label htmlFor="balance-data">Paste balances</label>
-            <Button variant="ghost" type="button" size="sm" onClick={onExample}>
-              Use example data
-            </Button>
+            {canClear ? (
+              <Button
+                className={styles.clear}
+                variant="ghost"
+                type="button"
+                size="sm"
+                aria-label="Clear balance data"
+                onClick={() => {
+                  onText("");
+                  editor.current?.focus();
+                }}
+              >
+                <X aria-hidden="true" /> Clear
+              </Button>
+            ) : (
+              <Button
+                variant="ghost"
+                type="button"
+                size="sm"
+                onClick={onExample}
+              >
+                Use example data
+              </Button>
+            )}
           </div>
           <Textarea
+            ref={editor}
             id="balance-data"
             wrap="soft"
             spellCheck={false}
@@ -105,7 +140,11 @@ export function BalanceInput({
             aria-invalid={Boolean(error)}
             placeholder={"Date and time,Balance\n2026-03-14 15:42,9400"}
           />
-          <p className={tool.hint} id="paste-help">
+          <p
+            className={tool.hint}
+            id="paste-help"
+            hidden={parsed?.kind === "ready"}
+          >
             Include a date and a balance for each entry. Times use UTC.
           </p>
         </div>
@@ -127,14 +166,22 @@ export function BalanceInput({
           ) : parsed?.kind === "ready" ? (
             <>
               <span className={styles.loaded}>
-                <Check aria-hidden="true" />
-                {parsed.points.length.toLocaleString()}{" "}
-                {parsed.points.length === 1 ? "balance" : "balances"}
-                {source && ` · ${source}`}
+                <CircleCheck aria-hidden="true" />
+                <span>
+                  {parsed.points.length.toLocaleString()}{" "}
+                  {parsed.points.length === 1 ? "balance" : "balances"}
+                  {source && (
+                    <span className={styles.source} title={source}>
+                      {source}
+                    </span>
+                  )}
+                </span>
               </span>
-              <a href="#summary-title">
-                View result <ArrowDown aria-hidden="true" />
-              </a>
+              {resultReady && (
+                <a href="#result">
+                  View result <ArrowDown aria-hidden="true" />
+                </a>
+              )}
             </>
           ) : null}
         </div>
